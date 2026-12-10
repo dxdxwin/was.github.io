@@ -72,29 +72,42 @@ def arrow(length, color):
     return img
 
 
-def build(art_path, out):
+DUZENLER = {
+    # alt: Gemini alt boşluğu bıraktıysa (kelime değişimi aşağıda)
+    "alt": dict(top_grad=(560, 0.92), bottom_grad=(560, 0.96), top=74, title=222, sub=352, swap=1010,
+                slogan=1128, logo=1256),
+    # ust: karakterler alta kadar iniyorsa kelime değişimi gökyüzüne çıkar
+    "ust": dict(top_grad=(620, 0.85), bottom_grad=(360, 0.97), top=62, title=196, sub=316, swap=438,
+                slogan=1212, logo=1292),
+}
+
+
+def build(art_path, out, duzen="alt"):
+    L = DUZENLER[duzen]
     art = cover(Image.open(art_path).convert("RGB"), W, H).convert("RGBA")
     c = art.copy()
     # üstte ve altta yazının okunması için lacivert geçiş
-    c.alpha_composite(vgrad(560 * S, 0.92, 0.0), (0, 0))
-    c.alpha_composite(vgrad(560 * S, 0.0, 0.96), (0, H - 560 * S))
+    th, ta = L["top_grad"]
+    bh, ba = L["bottom_grad"]
+    c.alpha_composite(vgrad(th * S, ta, 0.0), (0, 0))
+    c.alpha_composite(vgrad(bh * S, 0.0, ba), (0, H - bh * S))
 
     # üst satır: süslü çizgiler arasında küçük altın yazı
     top = plain_text("TÜRKÇE BİLİNCİ VE DİL SERGİSİ", ffont("montserrat-700", 24 * S), GOLD + (255,),
                      tracking=7 * S)
-    paste_c(c, top, W // 2, 74 * S)
+    paste_c(c, top, W // 2, L["top"] * S)
     d = ImageDraw.Draw(c)
     for side in (-1, 1):
         x0 = W // 2 + side * (top.width // 2 + 6 * S)
-        d.rectangle((min(x0, x0 + side * 90 * S), 73 * S, max(x0, x0 + side * 90 * S), 75 * S),
+        d.rectangle((min(x0, x0 + side * 90 * S), L["top"] * S - S, max(x0, x0 + side * 90 * S), L["top"] * S + S),
                     fill=GOLD + (255,))
 
     # başlık
     title = gold_text("Ayıkla", ffont("playfair-display-900", 196 * S), tracking=2 * S, sweep=0.38, glow=0.3)
-    paste_c(c, title, W // 2, 222 * S)
+    paste_c(c, title, W // 2, L["title"] * S)
     sub = plain_text("Sosyal Medyanın Dilini", ffont("playfair-display-700", 76 * S), WHITE + (255,),
                      tracking=S)
-    paste_c(c, sub, W // 2, 352 * S)
+    paste_c(c, sub, W // 2, L["sub"] * S)
 
     # alt: kelime değişimi
     fw = ffont("montserrat-800", 58 * S)
@@ -104,7 +117,7 @@ def build(art_path, out):
     gap = 18 * S
     total = a.width + ar.width + b.width + 2 * gap - 80 * S
     x = W // 2 - total // 2
-    y = 1010 * S
+    y = L["swap"] * S
     c.alpha_composite(a, (x - 20 * S, y - a.height // 2))
     x += a.width - 40 * S + gap
     c.alpha_composite(ar, (x, y - ar.height // 2))
@@ -115,7 +128,7 @@ def build(art_path, out):
     slogan = gold_text("DİLİMİZ KİMLİĞİMİZDİR", ffont("cinzel-900", 66 * S), tracking=2 * S, glow=0.3)
     if slogan.width > W - 100 * S:
         slogan = slogan.resize((W - 100 * S, int(slogan.height * (W - 100 * S) / slogan.width)), Image.LANCZOS)
-    paste_c(c, slogan, W // 2, 1128 * S)
+    paste_c(c, slogan, W // 2, L["slogan"] * S)
 
     # okul: logo ve ad
     lg = LOGO.resize((96 * S, 96 * S), Image.LANCZOS)
@@ -125,7 +138,7 @@ def build(art_path, out):
     x0 = W // 2 - block_w // 2
     ring = Image.new("RGBA", (lg.width + 12 * S, lg.height + 12 * S), (0, 0, 0, 0))
     ImageDraw.Draw(ring).ellipse((0, 0, ring.width - 1, ring.height - 1), outline=GOLD + (255,), width=3 * S)
-    yb = 1256 * S
+    yb = L["logo"] * S
     c.alpha_composite(ring, (x0 - 6 * S, yb - ring.height // 2))
     c.alpha_composite(lg, (x0, yb - lg.height // 2))
     tx = x0 + lg.width + 22 * S - 20
@@ -141,5 +154,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cizim")
     ap.add_argument("-o", "--cikti", default=os.path.join(HERE, "afis"))
+    ap.add_argument("--duzen", choices=sorted(DUZENLER), default="alt")
     a = ap.parse_args()
-    build(a.cizim, a.cikti)
+    build(a.cizim, a.cikti, a.duzen)
