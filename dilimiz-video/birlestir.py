@@ -23,6 +23,8 @@ LAND = 1.05  # kelime parçasında yeşil kelimenin yerine oturduğu an (render.
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("parcalar", nargs="+")
 ap.add_argument("--kisa", action="store_true", help="kısa giriş ve kapanışı kullan")
+ap.add_argument("--giris", help="giriş dosyası (parcalar/ içinde), örn. 00_giris_duman.mp4")
+ap.add_argument("--kapanis", help="kapanış dosyası (parcalar/ içinde), örn. 99_kapanis_altin.mp4")
 ap.add_argument("-o", "--cikti", default=os.path.join(HERE, "dilimiz_kimligimizdir.mp4"))
 a = ap.parse_args()
 
@@ -45,7 +47,7 @@ def plain(path):
     labels.append(n)
 
 
-plain(os.path.join(P, "00_giris_kisa.mp4" if a.kisa else "00_giris.mp4"))
+plain(os.path.join(P, a.giris or ("00_giris_kisa.mp4" if a.kisa else "00_giris.mp4")))
 for spec in a.parcalar:
     if spec.startswith("kart:"):
         plain(os.path.join(P, f"kelime_{spec[5:]}_lacivert.mp4"))
@@ -72,7 +74,7 @@ for spec in a.parcalar:
         af += f",afade=t=out:st={float(o['son']) - float(o.get('bas', 0)) - 0.2}:d=0.2"
     filters.append(af + f"[a{n}]")
     labels.append(n)
-plain(os.path.join(P, "99_kapanis_kisa.mp4" if a.kisa else "99_kapanis.mp4"))
+plain(os.path.join(P, a.kapanis or ("99_kapanis_kisa.mp4" if a.kisa else "99_kapanis.mp4")))
 
 filters.append("".join(f"[v{n}][a{n}]" for n in labels) + f"concat=n={len(labels)}:v=1:a=1[v][a]")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filters),
