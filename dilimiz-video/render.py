@@ -243,14 +243,14 @@ class Writer:
 
 
 # ---------------------------------------------------------------- giriş (3 sn)
-def render_intro():
-    w = Writer(os.path.join(OUT, "00_giris.mp4"))
+def render_intro(speed=1.0, name="00_giris.mp4"):
+    w = Writer(os.path.join(OUT, name))
     l1 = text_layer("PAYAS MESLEKİ VE TEKNİK", fit_font("PAYAS MESLEKİ VE TEKNİK", "Black", 62,
                                                        SAFE_W - 60), WHITE)
     l2 = text_layer("ANADOLU LİSESİ", font("Black", 62), WHITE)
     tag = text_layer("AYIKLA SOSYAL MEDYANIN DİLİNİ", font("Bold", 30), GOLD, tracking=5)
-    for i in range(3 * FPS):
-        t = i / FPS
+    for i in range(round(3 * FPS / speed)):
+        t = i / FPS * speed
         frame = background(t)
         d = ImageDraw.Draw(frame)
         # logo yaylanarak gelir, halka çizilir, sonra çok yavaş büyümeye devam eder
@@ -367,14 +367,14 @@ def render_swaps():
 
 
 # ------------------------------------------------------------ kapanış (3,5 sn)
-def render_outro():
-    w = Writer(os.path.join(OUT, "99_kapanis.mp4"))
+def render_outro(speed=1.0, name="99_kapanis.mp4"):
+    w = Writer(os.path.join(OUT, name))
     fs = fit_font("KİMLİĞİMİZDİR", "Black", 116, SAFE_W - 30)
     name = text_layer("PAYAS MESLEKİ VE TEKNİK ANADOLU LİSESİ",
                       fit_font("PAYAS MESLEKİ VE TEKNİK ANADOLU LİSESİ", "Bold", 34, SAFE_W - 30),
                       GREY)
-    for i in range(int(3.5 * FPS)):
-        t = i / FPS
+    for i in range(round(3.5 * FPS / speed)):
+        t = i / FPS * speed
         frame = background(t + 3)
         d = ImageDraw.Draw(frame)
         letters_stagger(frame, "DİLİMİZ", fs, GOLD, SAFE_CX, 340, t, 0.10)
@@ -402,4 +402,7 @@ if __name__ == "__main__":
         render_swaps()
     if "kapanis" in only:
         render_outro()
+    if "kisa" in only:  # 20 sn'lik kurgu için hızlandırılmış giriş ve kapanış
+        render_intro(speed=1.75, name="00_giris_kisa.mp4")
+        render_outro(speed=1.5, name="99_kapanis_kisa.mp4")
     print("tamam:", OUT)
