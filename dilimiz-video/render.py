@@ -280,7 +280,8 @@ def render_intro():
 
 
 # ---------------------------------------------------- kelime değişimi (2,8 sn)
-BAND_CY = 1110  # güvenli alanın alt kısmı, karakterlerin yüzünü kapatmaz
+BAND_CY_OVERLAY = 480  # sahne üstü: üst güvenli alanın hemen altı, karakterlerin üstünde kalır
+BAND_CY_CARD = 880     # lacivert kartta güvenli alanın ortası
 PAD_X, PAD_Y = 44, 26
 SWAP_SECONDS = 2.8
 LAND = 1.05  # yeşil kelimenin yerine oturduğu an (birlestir.py de kullanır)
@@ -322,7 +323,7 @@ def turkish_layer(word, fnt, underline_p):
     return img
 
 
-def swap_frame(t, foreign, turkish, f_foreign, f_turkish):
+def swap_frame(t, foreign, turkish, f_foreign, f_turkish, BAND_CY):
     frame = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # 1) kırmızı bant yaylanarak açılır: 0.00-0.45
     pop = spring(phase(t, 0.0, 0.45), damping=7, freq=1.8)
@@ -357,10 +358,9 @@ def render_swaps():
         wb = Writer(os.path.join(OUT, f"kelime_{key}_lacivert.mp4"))
         for i in range(n):
             t = i / FPS
-            fr = swap_frame(t, foreign, turkish, ff, ft)
-            wa.write(fr)
+            wa.write(swap_frame(t, foreign, turkish, ff, ft, BAND_CY_OVERLAY))
             bg = background(t)
-            bg.alpha_composite(fr)
+            bg.alpha_composite(swap_frame(t, foreign, turkish, ff, ft, BAND_CY_CARD))
             wb.write(bg)
         wa.close()
         wb.close()
@@ -395,7 +395,11 @@ def render_outro():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    render_intro()
-    render_swaps()
-    render_outro()
+    only = sys.argv[1:] or ["giris", "kelime", "kapanis"]
+    if "giris" in only:
+        render_intro()
+    if "kelime" in only:
+        render_swaps()
+    if "kapanis" in only:
+        render_outro()
     print("tamam:", OUT)
