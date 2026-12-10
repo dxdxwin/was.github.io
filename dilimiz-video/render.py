@@ -283,7 +283,7 @@ def render_intro(speed=1.0, name="00_giris.mp4"):
 BAND_CY_OVERLAY = 480  # sahne üstü: üst güvenli alanın hemen altı, karakterlerin üstünde kalır
 BAND_CY_CARD = 880     # lacivert kartta güvenli alanın ortası
 PAD_X, PAD_Y = 44, 26
-SWAP_SECONDS = 2.8
+SWAP_SECONDS = 3.6
 LAND = 1.05  # yeşil kelimenin yerine oturduğu an (birlestir.py de kullanır)
 
 
@@ -339,7 +339,7 @@ def swap_frame(t, foreign, turkish, f_foreign, f_turkish, BAND_CY):
                      angle=-14 * ease_in(fall))
     # 4) yeşil kelime yukarıdan iner, hafif taşıp oturur: 0.98-1.6; 2.6'ya kadar kalır
     land = phase(t, LAND - 0.07, 0.6)
-    out = ease_in(phase(t, 2.60, 0.20))
+    out = ease_in(phase(t, SWAP_SECONDS - 0.20, 0.20))
     if land > 0 and out < 1:
         s = spring(land, damping=7.5, freq=1.7)
         layer = turkish_layer(turkish, f_turkish, ease_out_expo(phase(t, 1.35, 0.5)))
@@ -403,6 +403,6 @@ if __name__ == "__main__":
     if "kapanis" in only:
         render_outro()
     if "kisa" in only:  # 20 sn'lik kurgu için hızlandırılmış giriş ve kapanış
-        render_intro(speed=1.75, name="00_giris_kisa.mp4")
-        render_outro(speed=1.5, name="99_kapanis_kisa.mp4")
+        render_intro(speed=2.1, name="00_giris_kisa.mp4")
+        render_outro(speed=1.9, name="99_kapanis_kisa.mp4")
     print("tamam:", OUT)
