@@ -6,6 +6,7 @@ Giriş başa, kapanış sona kendiliğinden eklenir. Aradaki parçalar sırayla 
   sahne.mp4                          sahneyi olduğu gibi koyar
   sahne.mp4,kelime=story,zaman=5.25  Usta'nın Türkçe kelimeyi söylediği saniyede yazıyı bindirir
   sahne.mp4,bas=1.0,son=7.5          sahneyi kırpar (saniye)
+  ...,konum=alt                      kelime yazısını alt banda koyar (yüzler üstteyse)
   kart:selfie                        lacivert zeminli kelime kartı (2,8 sn)
 
 Örnek:
@@ -63,7 +64,7 @@ for spec in a.parcalar:
     n = len(labels)
     if "kelime" in o:
         t = float(o["zaman"]) - float(o.get("bas", 0)) - LAND
-        k = add_input("-i", os.path.join(P, f"kelime_{o['kelime']}_seffaf.mov"))
+        k = add_input("-i", os.path.join(P, f"kelime_{o['kelime']}_seffaf{'_alt' if o.get('konum') == 'alt' else ''}.mov"))
         filters.append(f"[{i}:v]{norm}[s{n}]")
         filters.append(f"[{k}:v]setpts=PTS-STARTPTS+{max(0.0, t)}/TB[k{n}]")
         filters.append(f"[s{n}][k{n}]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[v{n}]")

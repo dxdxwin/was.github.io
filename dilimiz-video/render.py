@@ -366,6 +366,23 @@ def render_swaps():
         wb.close()
 
 
+BAND_CY_LOW = 1290  # alt bant: yüzler ekranın üst yarısındaysa (robot sahneleri)
+
+
+def render_swaps_low(keys=("download", "selfie", "filter")):
+    max_w = SAFE_W - 2 * PAD_X - 40
+    n = int(SWAP_SECONDS * FPS)
+    for key, foreign, turkish in WORDS:
+        if key not in keys:
+            continue
+        ff = fit_font(foreign, "Black", 118, max_w)
+        ft = fit_font(turkish, "Black", 118, max_w)
+        wa = Writer(os.path.join(OUT, f"kelime_{key}_seffaf_alt.mov"), alpha=True)
+        for i in range(n):
+            wa.write(swap_frame(i / FPS, foreign, turkish, ff, ft, BAND_CY_LOW))
+        wa.close()
+
+
 # ------------------------------------------------------------ kapanış (3,5 sn)
 def render_outro(speed=1.0, name="99_kapanis.mp4"):
     w = Writer(os.path.join(OUT, name))
@@ -402,6 +419,8 @@ if __name__ == "__main__":
         render_swaps()
     if "kapanis" in only:
         render_outro()
+    if "kelime_alt" in only:
+        render_swaps_low()
     if "kisa" in only:  # 20 sn'lik kurgu için hızlandırılmış giriş ve kapanış
         render_intro(speed=2.1, name="00_giris_kisa.mp4")
         render_outro(speed=1.9, name="99_kapanis_kisa.mp4")
