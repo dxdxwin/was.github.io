@@ -2,9 +2,11 @@
 """Ayıkla Sosyal Medyanın Dilini afişi: Gemini çizimi + gerçek yazı tipleri + orijinal logo.
 
 Gemini'den yalnızca yazısız çizim alınır; bütün yazılar burada çizilir (Türkçe harfler bozulmaz).
+Tek yazı ailesi: Montserrat. Yazılar ölçülerek üst üste dizilir, birbirine değmez.
 
 Kullanım:
-  python3 afis.py cizim.png [-o afis]   ->  afis_instagram.jpg (1080x1350) ve afis_baski.png (2160x2700)
+  python3 afis.py cizim.png [--kelime STORY HİKÂYE] [--kaydir 60] [-o afis]
+  ->  afis_instagram.jpg (1080x1350) ve afis_baski.png (2160x2700)
 """
 import argparse
 import os
@@ -17,13 +19,26 @@ from render import GOLD, GREEN, LOGO, NAVY, RED, WHITE
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = 2  # baskı için 2 kat çözünürlük
 W, H = 1080 * S, 1350 * S
+MARGIN = 60 * S  # kenar payı
 
 
-def cover(img, w, h):
+def cover(img, w, h, shift_up=0):
+    """Çizimi afişe doldurur. shift_up > 0 ise çizimi o kadar yukarı kaydırır, üstteki gökyüzünden
+    kırpar; altta açılan boşluk lacivertle dolar ve çizimin alt kenarı yumuşakça erir."""
     r = max(w / img.width, h / img.height)
-    img = img.resize((int(img.width * r + 0.5), int(img.height * r + 0.5)), Image.LANCZOS)
-    x, y = (img.width - w) // 2, (img.height - h) // 2
-    return img.crop((x, y, x + w, y + h))
+    img = img.resize((int(img.width * r + 0.5), int(img.height * r + 0.5)), Image.LANCZOS).convert("RGBA")
+    x = (img.width - w) // 2
+    y = (img.height - h) // 2 + shift_up
+    img = img.crop((x, y, x + w, min(img.height, y + h)))
+    canvas = Image.new("RGBA", (w, h), NAVY + (255,))
+    if img.height < h:
+        fade = 140 * S
+        a = Image.new("L", (1, img.height), 255)
+        for i in range(fade):
+            a.putpixel((0, img.height - fade + i), int(255 * (1 - i / fade) ** 1.5))
+        img.putalpha(a.resize(img.size))
+    canvas.alpha_composite(img, (0, 0))
+    return canvas
 
 
 def vgrad(h, top_a, bottom_a, color=NAVY):
@@ -37,14 +52,29 @@ def vgrad(h, top_a, bottom_a, color=NAVY):
     return layer
 
 
-def paste_c(canvas, layer, cx, cy):
-    canvas.alpha_composite(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)))
+def ink_box(img):
+    """Görünen kısmın sınırları (yumuşak gölge ve parıltı hariç)."""
+    return img.getchannel("A").point(lambda v: 255 if v > 90 else 0).getbbox()
+
+
+def put(canvas, layer, top):
+    """Yatayda ortalar, görünen üst kenarı top'a koyar; görünen alt kenarı döner."""
+    l, t, r, b = ink_box(layer)
+    canvas.alpha_composite(layer, ((W - (r - l)) // 2 - l, top - t))
+    return top + (b - t)
+
+
+def fit(layer, max_w):
+    if layer.width <= max_w:
+        return layer
+    return layer.resize((max_w, int(layer.height * max_w / layer.width)), Image.LANCZOS)
 
 
 def pill(text, fnt, fill, txt, outline=None, strike=False):
     tl = plain_text(text, fnt, txt + (255,))
-    px, py = 34 * S, 10 * S
-    w, h = tl.width + 2 * px - 40, tl.height + 2 * py - 40
+    l, t, r, b = ink_box(tl)
+    px, py = 34 * S, 20 * S
+    w, h = (r - l) + 2 * px, (b - t) + 2 * py
     pad = 20 * S
     img = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -54,9 +84,9 @@ def pill(text, fnt, fill, txt, outline=None, strike=False):
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((pad, pad, pad + w, pad + h), radius=16 * S, fill=fill,
                         outline=outline, width=4 * S if outline else 0)
-    img.alpha_composite(tl, (pad + px - 20, pad + py - 20))
+    img.alpha_composite(tl, (pad + px - l, pad + py - t))
     if strike:
-        cy = pad + h // 2 + 2 * S
+        cy = pad + h // 2
         d.rounded_rectangle((pad + px - 10 * S, cy - 6 * S, pad + w - px + 10 * S, cy + 6 * S),
                             radius=6 * S, fill=NAVY + (255,))
     return img
@@ -72,78 +102,79 @@ def arrow(length, color):
     return img
 
 
-DUZENLER = {
-    # alt: Gemini alt boşluğu bıraktıysa (kelime değişimi aşağıda)
-    "alt": dict(top_grad=(560, 0.92), bottom_grad=(560, 0.96), top=74, title=222, sub=352, swap=1010,
-                slogan=1128, logo=1256),
-    # ust: karakterler alta kadar iniyorsa kelime değişimi gökyüzüne çıkar
-    "ust": dict(top_grad=(620, 0.85), bottom_grad=(360, 0.97), top=62, title=196, sub=316, swap=438,
-                slogan=1212, logo=1292),
-}
+def swap_row(foreign, turkish):
+    fw = ffont("montserrat-800", 46 * S)
+    a = pill(foreign, fw, RED + (255,), WHITE, strike=True)
+    b = pill(turkish, fw, NAVY + (235,), GREEN, outline=GOLD + (255,))
+    ar = arrow(72 * S, GOLD)
+    gap = 2 * S  # pill'lerin kendi gölge payı var
+    row = Image.new("RGBA", (a.width + ar.width + b.width + 2 * gap, max(a.height, b.height)), (0, 0, 0, 0))
+    row.alpha_composite(a, (0, (row.height - a.height) // 2))
+    row.alpha_composite(ar, (a.width + gap, (row.height - ar.height) // 2))
+    row.alpha_composite(b, (a.width + ar.width + 2 * gap, (row.height - b.height) // 2))
+    return row
 
 
-def build(art_path, out, duzen="alt"):
-    L = DUZENLER[duzen]
-    art = cover(Image.open(art_path).convert("RGB"), W, H).convert("RGBA")
+def school_row():
+    lg = LOGO.resize((88 * S, 88 * S), Image.LANCZOS)
+    f = ffont("montserrat-700", 24 * S)
+    n1 = plain_text("PAYAS MESLEKİ VE TEKNİK", f, WHITE + (255,), tracking=2 * S)
+    n2 = plain_text("ANADOLU LİSESİ", f, (203, 213, 225, 255), tracking=2 * S)
+    ring = 6 * S
+    gap = 22 * S
+    hgt = lg.height + 2 * ring + 4 * S
+    row = Image.new("RGBA", (lg.width + 2 * ring + gap + max(n1.width, n2.width), hgt), (0, 0, 0, 0))
+    d = ImageDraw.Draw(row)
+    cy = hgt // 2
+    d.ellipse((2 * S, 2 * S, lg.width + 2 * ring, lg.height + 2 * ring), outline=GOLD + (255,), width=3 * S)
+    row.alpha_composite(lg, (ring + S, cy - lg.height // 2))
+    tx = lg.width + 2 * ring + gap - 20
+    row.alpha_composite(n1, (tx, cy - n1.height + 12 * S))
+    row.alpha_composite(n2, (tx, cy - 10 * S))
+    return row
+
+
+def build(art_path, out, foreign="STORY", turkish="HİKÂYE", shift_up=0):
+    art = cover(Image.open(art_path).convert("RGB"), W, H, shift_up * S)
     c = art.copy()
-    # üstte ve altta yazının okunması için lacivert geçiş
-    th, ta = L["top_grad"]
-    bh, ba = L["bottom_grad"]
-    c.alpha_composite(vgrad(th * S, ta, 0.0), (0, 0))
-    c.alpha_composite(vgrad(bh * S, 0.0, ba), (0, H - bh * S))
-
-    # üst satır: süslü çizgiler arasında küçük altın yazı
-    top = plain_text("TÜRKÇE BİLİNCİ VE DİL SERGİSİ", ffont("montserrat-700", 24 * S), GOLD + (255,),
-                     tracking=7 * S)
-    paste_c(c, top, W // 2, L["top"] * S)
+    c.alpha_composite(vgrad(620 * S, 0.88, 0.0), (0, 0))
+    c.alpha_composite(vgrad(400 * S, 0.0, 0.96), (0, H - 400 * S))
     d = ImageDraw.Draw(c)
+    max_w = W - 2 * MARGIN
+
+    # ---------------- üst blok: yukarıdan aşağı, ölçülerek
+    y = MARGIN
+    top = plain_text("TÜRKÇE BİLİNCİ VE DİL SERGİSİ", ffont("montserrat-700", 21 * S), GOLD + (255,),
+                     tracking=8 * S)
+    l, t, r, b = ink_box(top)
+    y_line = y + (b - t) // 2
+    y = put(c, top, y)
+    half = (r - l) // 2
     for side in (-1, 1):
-        x0 = W // 2 + side * (top.width // 2 + 6 * S)
-        d.rectangle((min(x0, x0 + side * 90 * S), L["top"] * S - S, max(x0, x0 + side * 90 * S), L["top"] * S + S),
-                    fill=GOLD + (255,))
+        x0 = W // 2 + side * (half + 18 * S)
+        x1 = x0 + side * 80 * S
+        d.rectangle((min(x0, x1), y_line - S, max(x0, x1), y_line + S), fill=GOLD + (255,))
 
-    # başlık
-    title = gold_text("Ayıkla", ffont("playfair-display-900", 196 * S), tracking=2 * S, sweep=0.38, glow=0.3)
-    paste_c(c, title, W // 2, L["title"] * S)
-    sub = plain_text("Sosyal Medyanın Dilini", ffont("playfair-display-700", 76 * S), WHITE + (255,),
-                     tracking=S)
-    paste_c(c, sub, W // 2, L["sub"] * S)
+    y += 30 * S
+    title = fit(gold_text("AYIKLA", ffont("montserrat-900", 172 * S), tracking=8 * S, sweep=0.35, glow=0.25),
+                max_w)
+    y = put(c, title, y)
+    y += 24 * S
+    sub = fit(plain_text("SOSYAL MEDYANIN DİLİNİ", ffont("montserrat-800", 50 * S), WHITE + (255,),
+                         tracking=5 * S), max_w)
+    y = put(c, sub, y)
+    y += 36 * S
+    put(c, fit(swap_row(foreign, turkish), max_w), y)
 
-    # alt: kelime değişimi
-    fw = ffont("montserrat-800", 58 * S)
-    a = pill("STORY", fw, RED + (255,), WHITE, strike=True)
-    b = pill("HİKÂYE", fw, NAVY + (235,), GREEN, outline=GOLD + (255,))
-    ar = arrow(84 * S, GOLD)
-    gap = 18 * S
-    total = a.width + ar.width + b.width + 2 * gap - 80 * S
-    x = W // 2 - total // 2
-    y = L["swap"] * S
-    c.alpha_composite(a, (x - 20 * S, y - a.height // 2))
-    x += a.width - 40 * S + gap
-    c.alpha_composite(ar, (x, y - ar.height // 2))
-    x += ar.width + gap
-    c.alpha_composite(b, (x - 20 * S, y - b.height // 2))
-
-    # slogan
-    slogan = gold_text("DİLİMİZ KİMLİĞİMİZDİR", ffont("cinzel-900", 66 * S), tracking=2 * S, glow=0.3)
-    if slogan.width > W - 100 * S:
-        slogan = slogan.resize((W - 100 * S, int(slogan.height * (W - 100 * S) / slogan.width)), Image.LANCZOS)
-    paste_c(c, slogan, W // 2, L["slogan"] * S)
-
-    # okul: logo ve ad
-    lg = LOGO.resize((96 * S, 96 * S), Image.LANCZOS)
-    name1 = plain_text("PAYAS MESLEKİ VE TEKNİK", ffont("montserrat-700", 27 * S), WHITE + (255,), tracking=2 * S)
-    name2 = plain_text("ANADOLU LİSESİ", ffont("montserrat-700", 27 * S), WHITE + (255,), tracking=6 * S)
-    block_w = lg.width + 22 * S + max(name1.width, name2.width) - 40
-    x0 = W // 2 - block_w // 2
-    ring = Image.new("RGBA", (lg.width + 12 * S, lg.height + 12 * S), (0, 0, 0, 0))
-    ImageDraw.Draw(ring).ellipse((0, 0, ring.width - 1, ring.height - 1), outline=GOLD + (255,), width=3 * S)
-    yb = L["logo"] * S
-    c.alpha_composite(ring, (x0 - 6 * S, yb - ring.height // 2))
-    c.alpha_composite(lg, (x0, yb - lg.height // 2))
-    tx = x0 + lg.width + 22 * S - 20
-    c.alpha_composite(name1, (tx, yb - name1.height + 6 * S))
-    c.alpha_composite(name2, (tx, yb - 14 * S))
+    # ---------------- alt blok: aşağıdan yukarı, kenardan pay bırakarak
+    sr = school_row()
+    l, t, r, b = ink_box(sr)
+    yb = H - MARGIN - (b - t)
+    put(c, sr, yb)
+    slogan = fit(gold_text("DİLİMİZ KİMLİĞİMİZDİR", ffont("montserrat-900", 60 * S), tracking=3 * S,
+                           glow=0.3), max_w)
+    l, t, r, b = ink_box(slogan)
+    put(c, slogan, yb - 30 * S - (b - t))
 
     c.convert("RGB").save(out + "_baski.png", optimize=True)
     c.convert("RGB").resize((1080, 1350), Image.LANCZOS).save(out + "_instagram.jpg", quality=93)
@@ -154,6 +185,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cizim")
     ap.add_argument("-o", "--cikti", default=os.path.join(HERE, "afis"))
-    ap.add_argument("--duzen", choices=sorted(DUZENLER), default="alt")
+    ap.add_argument("--kelime", nargs=2, default=["STORY", "HİKÂYE"], metavar=("YABANCI", "TURKCE"))
+    ap.add_argument("--kaydir", type=int, default=0,
+                    help="çizimi kaç piksel yukarı kaydır (1080 genişliğe göre); altta yer açar")
     a = ap.parse_args()
-    build(a.cizim, a.cikti, a.duzen)
+    build(a.cizim, a.cikti, a.kelime[0], a.kelime[1], a.kaydir)
