@@ -277,12 +277,8 @@ INTRO = 5.5
 
 
 def render_intro():
-    f_name = ffont("montserrat-700", 50)
+    """Yalnızca okul amblemi ve "Ayıkla Sosyal Medyanın Dilini" (okul adı girişte yok)."""
     f_tag = ffont("cinzel-900", 64)
-    f_sub = ffont("montserrat-600", 30)
-    l1 = plain_text("PAYAS MESLEKİ VE TEKNİK", f_name, (255, 255, 255, 255), tracking=4)
-    l2 = plain_text("ANADOLU LİSESİ", f_name, (255, 255, 255, 255), tracking=10)
-    sub = plain_text("TÜRKÇE BİLİNCİ VE DİL SERGİSİ", f_sub, GREY + (255,), tracking=6)
     tag_static = gold_text("AYIKLA SOSYAL MEDYANIN DİLİNİ", f_tag, tracking=1)
     tag_scale = min(1.0, (SAFE_W - 20) / tag_static.width)
 
@@ -292,34 +288,24 @@ def render_intro():
         fr = smoke(t, density=dens)
         fr = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, ease_out(phase(t, 0.0, 0.9)))
         comp = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        # logo: dumanın içinden bulanıktan netleşerek, hafif yaylanarak
+        # amblem: dumanın içinden bulanıktan netleşerek, hafif yaylanarak
         lp = phase(t, 0.7, 1.1)
         if lp > 0:
-            lb = logo_with_ring(440, ease_in_out(phase(t, 1.5, 0.9)), sweep=phase(t, 2.3, 0.9))
+            lb = logo_with_ring(520, ease_in_out(phase(t, 1.5, 0.9)), sweep=phase(t, 2.3, 0.9))
             lb = blur_in(lb, lp, 22)
             s = 0.86 + 0.14 * spring(lp, damping=6.5, freq=1.1) + 0.03 * phase(t, 1.8, 3.7)
-            paste_center(comp, lb, SAFE_CX, 600, scale=s)
-        # okul adı: satır satır, bulanıktan netleşir, aşağıdan yükselir
-        for k, (layer, y, st) in enumerate(((l1, 905, 1.9), (l2, 970, 2.05))):
-            p = phase(t, st, 0.7)
-            if p > 0:
-                scale = min(1.0, (SAFE_W - 10) / layer.width)
-                paste_center(comp, blur_in(layer, p, 10), SAFE_CX, y + 26 * (1 - ease_out_expo(p)),
-                             scale=scale)
+            paste_center(comp, lb, SAFE_CX, 680, scale=s)
         # süs çizgisi
-        op = phase(t, 2.5, 0.8)
+        op = phase(t, 2.2, 0.8)
         if op > 0:
-            paste_center(comp, ornament(ease_out_expo(op), ease_out(op * 2)), SAFE_CX, 1045)
+            paste_center(comp, ornament(ease_out_expo(op), ease_out(op * 2)), SAFE_CX, 1010)
         # sergi adı: altın, harf aralığı daralarak oturur, üstünden ışık geçer
-        tp = phase(t, 2.75, 0.9)
+        tp = phase(t, 2.45, 0.9)
         if tp > 0:
             tag = gold_text("AYIKLA SOSYAL MEDYANIN DİLİNİ", f_tag, tracking=1,
-                            sweep=phase(t, 3.5, 1.0))
-            paste_center(comp, blur_in(tag, tp, 12), SAFE_CX, 1120,
+                            sweep=phase(t, 3.4, 1.0))
+            paste_center(comp, blur_in(tag, tp, 12), SAFE_CX, 1090,
                          scale=tag_scale * (1.08 - 0.08 * ease_out_expo(tp)))
-        sp = phase(t, 3.3, 0.7)
-        if sp > 0:
-            paste_center(comp, blur_in(sub, sp, 8), SAFE_CX, 1195)
         # çıkış: kompozisyon öne doğru büyür, duman örter, kararır
         ex = ease_in(phase(t, 4.7, 0.8))
         if ex > 0:
