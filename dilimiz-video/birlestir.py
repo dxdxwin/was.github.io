@@ -27,13 +27,28 @@ ap.add_argument("parcalar", nargs="+")
 ap.add_argument("--kisa", action="store_true", help="kısa giriş ve kapanışı kullan")
 ap.add_argument("--giris", help="giriş dosyası (parcalar/ içinde), örn. 00_giris_duman.mp4")
 ap.add_argument("--kapanis", help="kapanış dosyası (parcalar/ içinde), örn. 99_kapanis_altin.mp4")
+ap.add_argument("--gecis", type=float, default=0.0,
+                help="sahneler arası yumuşak geçiş süresi (sn); 0 ise düz kesme")
 ap.add_argument("-o", "--cikti", default=os.path.join(HERE, "dilimiz_kimligimizdir.mp4"))
 a = ap.parse_args()
 
 norm = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=24,setsar=1,format=yuv420p"
 aud = "aresample=48000,aformat=channel_layouts=stereo"
 
-inputs, filters, labels = [], [], []
+inputs, filters, labels, durs = [], [], [], []
+
+
+def probe(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out)
+
+
+def fix_len(n, d):
+    """Görüntü ve sesi tam aynı süreye getirir (geçişlerin zamanlaması kaymasın)."""
+    filters.append(f"[v{n}]trim=duration={d:.4f},setpts=PTS-STARTPTS[V{n}]")
+    filters.append(f"[a{n}]apad,atrim=duration={d:.4f},asetpts=PTS-STARTPTS[A{n}]")
+    durs.append(d)
 
 
 def add_input(*args):
@@ -47,6 +62,7 @@ def plain(path):
     filters.append(f"[{i}:v]{norm}[v{n}]")
     filters.append(f"[{i}:a]{aud}[a{n}]")
     labels.append(n)
+    fix_len(n, probe(path))
 
 
 plain(os.path.join(P, a.giris or ("00_giris_kisa.mp4" if a.kisa else "00_giris.mp4")))
@@ -77,9 +93,37 @@ for spec in a.parcalar:
         af += f",afade=t=out:st={float(o['son']) - float(o.get('bas', 0)) - 0.2}:d=0.2"
     filters.append(af + f"[a{n}]")
     labels.append(n)
+    fix_len(n, (float(o["son"]) if "son" in o else probe(path)) - float(o.get("bas", 0)))
 plain(os.path.join(P, a.kapanis or ("99_kapanis_kisa.mp4" if a.kisa else "99_kapanis.mp4")))
 
-filters.append("".join(f"[v{n}][a{n}]" for n in labels) + f"concat=n={len(labels)}:v=1:a=1[v][a]")
+# Yumuşak geçiş: eski sahne biraz yukarı kayıp sönerken yeni sahne alttan süzülerek gelir
+# (Reels'te kaydırma hissi). Hareket yumuşak hızlanıp yavaşlar; kayma ekran boyunun %6'sı.
+SLIDE = 0.06
+# Not: st()/ld() kullanılmaz; ffmpeg kareyi paralel dilimlerde işler, ortak değişkenler karışır.
+_E = "((1-P)*(1-P)*(3-2*(1-P)))"  # yumuşak ilerleme 0->1 (ffmpeg'de P 1'den 0'a iner)
+_YA = f"min(Y+H*{SLIDE}*{_E},H-1)"
+_YB = f"max(Y-H*{SLIDE}*(1-{_E}),0)"
+
+
+def _pick(src, y):
+    return (f"if(eq(PLANE,0),{src}0(X,{y}),if(eq(PLANE,1),{src}1(X,{y}),"
+            f"if(eq(PLANE,2),{src}2(X,{y}),{src}3(X,{y}))))")
+
+
+PUSH = f"{_pick('a', _YA)}*(1-{_E})+{_pick('b', _YB)}*{_E}"
+
+if a.gecis > 0:
+    g = a.gecis
+    cv, ca, off = "V0", "A0", 0.0
+    for k, n in enumerate(labels[1:], start=1):
+        off += durs[k - 1] - g
+        filters.append(f"[{cv}][V{n}]xfade=transition=custom:duration={g}:offset={off:.4f}:expr='{PUSH}'[X{n}]")
+        filters.append(f"[{ca}][A{n}]acrossfade=d={g}:c1=tri:c2=tri[Y{n}]")
+        cv, ca = f"X{n}", f"Y{n}"
+    filters.append(f"[{cv}]format=yuv420p[v]")
+    filters.append(f"[{ca}]anull[a]")
+else:
+    filters.append("".join(f"[V{n}][A{n}]" for n in labels) + f"concat=n={len(labels)}:v=1:a=1[v][a]")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filters),
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "slow",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.cikti], check=True)
