@@ -94,13 +94,14 @@ Ardından altın "DİLİMİZ KİMLİĞİMİZDİR" kapanışı ve okul logosu.
 
 ## 10. Kaynakça · 2:50–2:58
 - Türk Dil Kurumu, Yazım Kılavuzu: Virgül (yazimkilavuzu.tdk.gov.tr) — kontrol edilecek
-- Türk Dil Kurumu, Güncel Türkçe Sözlük (sozluk.gov.tr)
-- Dilimizin Zenginlikleri Projesi 2026-2027 Uygulama Kılavuzu
+- Türk Dil Kurumu, Türkçe Sözlük / Güncel Türkçe Sözlük (sozluk.gov.tr) — kılavuzun "b. Türkçe Sözlükler" listesinde
+- MEB, Dilimizin Zenginlikleri Projesi "Sözlük Özgürlüktür" Uygulama Kılavuzu (Ekim 2026)
 
 ---
 
 ### Kontrol edilecekler
-- [ ] "Ok → tamam" sözcüğü kılavuzdaki sözlükte var mı (TDK PDF'i gelince).
+- [ ] "tamam" ve "virgül" maddeleri sozluk.gov.tr'de (Güncel Türkçe Sözlük) kontrol edilecek.
+- [ ] Kılavuz 3.7: "alaycı, dışlayıcı ve kişileri hedef gösteren örneklerden kaçınılır" — şaka aile içi ve sevecen kalmalı.
 - [ ] Virgül kuralının TDK Yazım Kılavuzu'ndaki madde adı ve örneği.
 - [ ] Hocaya "eşek" örneği uygun mu diye sor.
 - [ ] Veli izin formları (EK-3, EK-4, EK-5).
