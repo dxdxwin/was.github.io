@@ -6,7 +6,6 @@ import {Sahne1Grup} from './sahneler/Sahne1Grup';
 import {Sahne2Ders} from './sahneler/Sahne2Ders';
 import {Sahne3Internet} from './sahneler/Sahne3Internet';
 import {Sahne4Baris} from './sahneler/Sahne4Baris';
-import {Sahne5Gercek} from './sahneler/Sahne5Gercek';
 import {Sahne6Cumle} from './sahneler/Sahne6Cumle';
 import {Sahne8Kaynakca} from './sahneler/Sahne8Kaynakca';
 import {GECIS, SAHNE, TOPLAM, baslangic, kare} from './zamanlama';
@@ -37,10 +36,6 @@ export const BabanGibi: React.FC = () => {
 					<Sahne4Baris />
 				</TransitionSeries.Sequence>
 				{gecis}
-				<TransitionSeries.Sequence name="Gerçek kayıt" durationInFrames={kare(SAHNE.gercek)}>
-					<Sahne5Gercek />
-				</TransitionSeries.Sequence>
-				{gecis}
 				<TransitionSeries.Sequence name="Ana cümle" durationInFrames={kare(SAHNE.cumle)}>
 					<Sahne6Cumle />
 				</TransitionSeries.Sequence>
@@ -62,7 +57,7 @@ export const BabanGibi: React.FC = () => {
 const Muzik: React.FC = () => {
 	const bas = baslangic('grup');
 	const esek = bas + kare(19.4);
-	const geriGel = bas + kare(23.6);
+	const geriGel = bas + kare(22.6);
 	const kapanis = baslangic('kapanis');
 	const son = TOPLAM;
 	const ses = (f: number) => {

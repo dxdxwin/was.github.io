@@ -4,11 +4,10 @@ export const GECIS = 12; // sahneler arası yumuşak geçiş (kare)
 
 export const SAHNE = {
 	giris: 5.5,
-	grup: 33,
+	grup: 42.2,
 	ders: 26,
 	internet: 24,
-	baris: 21,
-	gercek: 6.5,
+	baris: 18.5,
 	cumle: 7,
 	kapanis: 4,
 	kaynakca: 6.5,

@@ -4,7 +4,6 @@ import {Sahne1Grup} from './sahneler/Sahne1Grup';
 import {Sahne2Ders} from './sahneler/Sahne2Ders';
 import {Sahne3Internet} from './sahneler/Sahne3Internet';
 import {Sahne4Baris} from './sahneler/Sahne4Baris';
-import {Sahne5Gercek} from './sahneler/Sahne5Gercek';
 import {Sahne6Cumle} from './sahneler/Sahne6Cumle';
 import {Sahne8Kaynakca} from './sahneler/Sahne8Kaynakca';
 import {SAHNE, TOPLAM, kare} from './zamanlama';
@@ -18,7 +17,6 @@ export const RemotionRoot: React.FC = () => {
 				<Composition id="Sahne2-Ders" component={Sahne2Ders} durationInFrames={kare(SAHNE.ders)} fps={30} width={1080} height={1920} />
 				<Composition id="Sahne3-Internet" component={Sahne3Internet} durationInFrames={kare(SAHNE.internet)} fps={30} width={1080} height={1920} />
 				<Composition id="Sahne4-Baris" component={Sahne4Baris} durationInFrames={kare(SAHNE.baris)} fps={30} width={1080} height={1920} />
-				<Composition id="Sahne5-Gercek" component={Sahne5Gercek} durationInFrames={kare(SAHNE.gercek)} fps={30} width={1080} height={1920} />
 				<Composition id="Sahne6-Cumle" component={Sahne6Cumle} durationInFrames={kare(SAHNE.cumle)} fps={30} width={1080} height={1920} />
 				<Composition id="Sahne8-Kaynakca" component={Sahne8Kaynakca} durationInFrames={kare(SAHNE.kaynakca)} fps={30} width={1080} height={1920} />
 			</Folder>

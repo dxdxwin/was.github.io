@@ -2,11 +2,7 @@ import {Img} from 'remotion';
 import {AbsoluteFill, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
-import {Baslik} from '../sohbet/Baslik';
-import {GirisCubugu} from '../sohbet/Giris';
-import {Mesaj} from '../sohbet/Mesaj';
-import {Sistem} from '../sohbet/Sistem';
-import {Zemin} from '../sohbet/Zemin';
+import {GercekKayit} from '../ortak/GercekKayit';
 import {giris, sn} from '../sohbet/zaman';
 import {ELYAZISI, RENK, YAZI} from '../tema';
 
@@ -19,7 +15,9 @@ export const Sahne4Baris: React.FC = () => {
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Sequence from={sn(NOT_BITIS - 0.5, fps)}>
-				<GrupDevam />
+				<GercekKayit src="hazir/baris_gercek.mp4" />
+				<Efekt ad="sistem" zaman={1.7} />
+				<Efekt ad="gelen" zaman={5.08} />
 			</Sequence>
 			<Sequence durationInFrames={sn(NOT_BITIS, fps) + 10}>
 				<Not bitis={sn(NOT_BITIS, fps)} />
@@ -117,43 +115,6 @@ const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bi
 					}}
 				/>
 			</AbsoluteFill>
-		</AbsoluteFill>
-	);
-};
-
-const GrupDevam: React.FC = () => {
-	return (
-		<AbsoluteFill style={{fontFamily: YAZI}}>
-			<Zemin />
-			<div
-				style={{
-					position: 'absolute',
-					left: 0,
-					right: 0,
-					top: 250,
-					bottom: 192,
-					padding: '0 46px 26px',
-					display: 'flex',
-					flexDirection: 'column',
-					justifyContent: 'flex-end',
-					overflow: 'hidden',
-				}}
-			>
-				<Mesaj kim="Anne" zaman={-1} sessiz saat="18:09" metin="😳" sadeceEmoji />
-				<Mesaj kim="Babam" zaman={-1} sessiz saat="18:09" metin="Anne, bana eşek mi dediniz?" />
-				<Sistem zaman={-1} sessiz metin="Babam ayrıldı." />
-				<Mesaj kim="Ahmet" zaman={-1} sessiz saat="18:10" metin="Anneanne, virgül! 😅" />
-				<Sistem zaman={1.6} metin="Anne, Babam kişisini ekledi." />
-				<Mesaj kim="Babam" zaman={4.0} saat="08:15" metin="Tamam, anne. ❤️" />
-			</div>
-			<Baslik
-				grup="Ailem"
-				saat="08:15"
-				uyeler="Anneanne, Anne, Sen"
-				uyelerSonra={{zaman: 1.6, metin: 'Anneanne, Anne, Babam, Sen'}}
-				yaziyor={[{kim: 'Babam', bas: 2.8, bit: 4.0}]}
-			/>
-			<GirisCubugu yazilar={[]} />
 		</AbsoluteFill>
 	);
 };
