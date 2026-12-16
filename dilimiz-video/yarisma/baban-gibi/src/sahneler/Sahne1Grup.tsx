@@ -9,9 +9,9 @@ import {GercekKayit} from '../ortak/GercekKayit';
 export const Sahne1Grup: React.FC = () => {
 	return (
 		<AbsoluteFill>
-			<GercekKayit src="hazir/grup_gercek.mp4" yakin={{bas: 19.3, bit: 22.7, x: 430, y: 1590, olcek: 1.32}} />
+			<GercekKayit src="hazir/grup_gercek.mp4" yakin={{bas: 19.3, bit: 22.7, x: 454, y: 1668, olcek: 1.3}} />
 			<Altyazi
-				y={40}
+				y={200}
 				satirlar={[
 					{metin: 'Bu, bizim aile grubu. Genelde sessizdir. Ta ki karne gününe kadar.', bas: 0.3, bit: 4.4},
 					{metin: 'Anneannem yazım konusunda ailenin en titiz insanıdır. Ama o gün…', bas: 14.9, bit: 18.6},

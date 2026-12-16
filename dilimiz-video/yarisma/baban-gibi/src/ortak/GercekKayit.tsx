@@ -4,12 +4,12 @@ import {Zemin} from '../sohbet/Zemin';
 import {RENK, YAZI} from '../tema';
 
 // Ahmet'in arkadaşlarıyla çektiği gerçek WhatsApp ekran kaydı.
-// Video 1024x1920; ekranda 0.86 ölçekle, üstte altyazıya yer kalacak şekilde durur.
-export const OLCEK = 0.86;
-const W = 1024 * OLCEK;
-const H = 1920 * OLCEK;
-const SOL = (1080 - W) / 2;
-const UST = 1920 - H - 40;
+// Video 1080x1920, tam ekran. Sadece profil fotoğrafları bulanık.
+export const OLCEK = 1;
+const W = 1080;
+const H = 1920;
+const SOL = 0;
+const UST = 0;
 
 type Yakin = {readonly bas: number; readonly bit: number; readonly x: number; readonly y: number; readonly olcek: number};
 
@@ -37,9 +37,7 @@ export const GercekKayit: React.FC<{readonly src: string; readonly yakin?: Yakin
 					top: UST,
 					width: W,
 					height: H,
-					borderRadius: 44,
 					overflow: 'hidden',
-					boxShadow: `0 0 0 3px ${RENK.altin}, 0 30px 70px rgba(0,0,0,0.55)`,
 				}}
 			>
 				<div style={{position: 'absolute', inset: 0, scale: String(s), transformOrigin: `${ox}px ${oy}px`}}>
@@ -58,8 +56,8 @@ export const GercekKayit: React.FC<{readonly src: string; readonly yakin?: Yakin
 				<div
 					style={{
 						position: 'absolute',
-						right: 18,
-						top: 18,
+						right: 230,
+						top: 52,
 						background: 'rgba(5,9,22,0.78)',
 						border: `2px solid ${RENK.altin}`,
 						color: RENK.altin,
