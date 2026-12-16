@@ -11,10 +11,12 @@ type Props = {
 	/** Belli bir saniyeden sonra üye listesi değişirse */
 	readonly uyelerSonra?: {readonly zaman: number; readonly metin: string};
 	readonly yaziyor: readonly Yaziyor[];
+	/** Durum çubuğundaki saat */
+	readonly saat?: string;
 };
 
 // Üstteki durum çubuğu + grup başlığı. Biri yazarken alt satırda "… yazıyor…" görünür.
-export const Baslik: React.FC<Props> = ({grup, uyeler, uyelerSonra, yaziyor}) => {
+export const Baslik: React.FC<Props> = ({grup, uyeler, uyelerSonra, yaziyor, saat = '18:10'}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const giren = giris(frame, 0, 14);
@@ -53,7 +55,7 @@ export const Baslik: React.FC<Props> = ({grup, uyeler, uyelerSonra, yaziyor}) =>
 					fontWeight: 700,
 				}}
 			>
-				<span>19:42</span>
+				<span>{saat}</span>
 				<span style={{display: 'flex', gap: 14, alignItems: 'center'}}>
 					<span style={{fontSize: 28, opacity: 0.85}}>4G</span>
 					<span

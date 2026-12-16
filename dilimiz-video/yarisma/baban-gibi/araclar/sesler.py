@@ -55,3 +55,24 @@ yaz("cizme.wav", nn*np.exp(-h*18)*np.sin(np.pi*h/0.18))
 i_ = t(0.9)
 yaz("damga.wav", (np.sin(2*np.pi*1046*i_)+0.5*np.sin(2*np.pi*1568*i_)+0.25*np.sin(2*np.pi*2093*i_))*np.exp(-i_*5))
 print(sorted(os.listdir(OUT)))
+
+# virgül yerine oturunca: metalik "tak"
+j = t(0.35)
+tak = (np.sin(2*np.pi*1800*j)*np.exp(-j*60) + 0.6*np.sin(2*np.pi*620*j)*np.exp(-j*25)
+       + 0.3*rng.standard_normal(len(j))*np.exp(-j*120))
+yaz("tak.wav", tak)
+
+# virgül havalanırken: kısa yükselen ıslık
+k_ = t(0.5)
+yaz("havalan.wav", np.sin(2*np.pi*np.cumsum(300+900*(k_/0.5)**2)/SR)*np.sin(np.pi*k_/0.5)**2*0.6)
+
+# kâğıt hışırtısı
+l_ = t(0.6)
+nz = np.convolve(rng.standard_normal(len(l_)), np.ones(6)/6, "same")
+yaz("kagit.wav", nz*(np.abs(np.sin(2*np.pi*7*l_))**3)*np.exp(-l_*2.5))
+
+# yumuşak geçiş "fşş"
+m_ = t(0.6)
+nz2 = np.convolve(rng.standard_normal(len(m_)), np.ones(60)/60, "same")
+yaz("gecis.wav", nz2*np.sin(np.pi*m_/0.6)**3)
+print(sorted(os.listdir(OUT)))

@@ -4,7 +4,7 @@ import {RENK} from '../tema';
 import {giris, sn, yay} from './zaman';
 
 // "Babam ayrıldı" gibi ortadaki gri bildirim
-export const Sistem: React.FC<{readonly metin: string; readonly zaman: number}> = ({metin, zaman}) => {
+export const Sistem: React.FC<{readonly metin: string; readonly zaman: number; readonly sessiz?: boolean}> = ({metin, zaman, sessiz}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const bas = sn(zaman, fps);
@@ -27,9 +27,11 @@ export const Sistem: React.FC<{readonly metin: string; readonly zaman: number}> 
 			>
 				{metin}
 			</div>
-			<Sequence from={bas} layout="none">
-				<Audio src={staticFile('sesler/sistem.wav')} volume={0.5} />
-			</Sequence>
+			{!sessiz ? (
+				<Sequence from={bas} layout="none">
+					<Audio src={staticFile('sesler/sistem.wav')} volume={0.5} />
+				</Sequence>
+			) : null}
 		</div>
 	);
 };

@@ -7,6 +7,10 @@ for (const w of ['400', '500', '600', '700', '800']) {
 	loadFont({family: YAZI, url: staticFile(`fonts/Inter-${w}.ttf`), weight: w});
 }
 
+// El yazısı (anneannenin notu için geçici)
+export const ELYAZISI = 'Caveat';
+loadFont({family: ELYAZISI, url: staticFile('fonts/Caveat-700.ttf'), weight: '700'});
+
 export const EMOJI = "'Noto Color Emoji'";
 
 export const RENK = {
@@ -25,7 +29,7 @@ export const RENK = {
 // Kim hangi renkte görünür
 export const KISI = {
 	Anneanne: {renk: '#C9A0FF', avatar: '👵'},
-	Annem: {renk: '#FF8FB1', avatar: '👩'},
+	Anne: {renk: '#FF8FB1', avatar: '👩'},
 	Babam: {renk: '#6FB7FF', avatar: '👨'},
 	Ahmet: {renk: '#FFC229', avatar: '🧑'},
 } as const;
