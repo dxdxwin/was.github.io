@@ -13,9 +13,9 @@ export const Sahne1Grup: React.FC = () => {
 			<Altyazi
 				y={200}
 				satirlar={[
-					{metin: 'Bu, bizim aile grubu. Genelde sessizdir. Ta ki karne gününe kadar.', bas: 0.3, bit: 4.4},
-					{metin: 'Anneannem yazım konusunda ailenin en titiz insanıdır. Ama o gün…', bas: 14.9, bit: 18.6},
-					{metin: 'Bir virgül yüzünden babam gruptan çıktı.', bas: 35.2, bit: 39.6},
+					{metin: 'Bu, bizim aile grubu. Genelde sessizdir. Ta ki karne gününe kadar.', bas: 0.3, bit: 5.5, ses: 'anlatim/1.wav'},
+					{metin: 'Anneannem yazım konusunda ailenin en titiz insanıdır. Ama o gün…', bas: 14.3, bit: 18.7, ses: 'anlatim/2.wav'},
+					{metin: 'Bir virgül yüzünden babam gruptan çıktı.', bas: 35.2, bit: 38.6, ses: 'anlatim/3.wav'},
 				]}
 			/>
 			<Efekt ad="giden" zaman={1.1} />

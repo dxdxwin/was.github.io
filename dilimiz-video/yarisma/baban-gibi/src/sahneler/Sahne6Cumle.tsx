@@ -15,7 +15,7 @@ const SATIRLAR = [
 export const Sahne6Cumle: React.FC = () => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const alt = giris(frame, sn(4.4, fps), 16);
+	const alt = giris(frame, sn(3.6, fps), 16);
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI, justifyContent: 'center', alignItems: 'center'}}>
 			<Zemin />
@@ -59,6 +59,7 @@ export const Sahne6Cumle: React.FC = () => {
 			{SATIRLAR.map((s, i) => (
 				<Efekt key={s.metin} ad="tak" zaman={0.4 + i * 0.75} ses={0.25} />
 			))}
+		<Efekt ad="../anlatim/11" zaman={3.6} ses={1} />
 		</AbsoluteFill>
 	);
 };

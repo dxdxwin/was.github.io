@@ -137,7 +137,7 @@ export const Sahne2Ders: React.FC = () => {
 			<Efekt ad="tak" zaman={TASI + UCUS} ses={0.6} />
 			<Altyazi
 				satirlar={[
-					{metin: 'Anneannem babama hakaret etmedi. Sadece virgülü yanlış yere koydu.', bas: USTA + 0.8, bit: 9.6},
+					{metin: 'Anneannem babama hakaret etmedi. Sadece virgülü yanlış yere koydu.', bas: USTA + 0.8, bit: USTA + 4.8, ses: 'anlatim/4.wav'},
 					{metin: 'Virgülü iki kelime öteye taşıyınca cümle “Baban gibi adam ol.” oluyor.', bas: 12.6, bit: 16.4},
 					{metin: 'Kelimeler aynı, anlam tam tersi.', bas: 16.4, bit: 19.0},
 				]}
