@@ -17,7 +17,7 @@ export const Sahne4Baris: React.FC = () => {
 			<Sequence from={sn(NOT_BITIS - 0.5, fps)}>
 				<GercekKayit src="hazir/baris_gercek.mp4" />
 				<Efekt ad="sistem" zaman={1.7} />
-				<Efekt ad="gelen" zaman={5.08} />
+				<Efekt ad="gelen" zaman={4.95} />
 			</Sequence>
 			<Sequence durationInFrames={sn(NOT_BITIS, fps) + 10}>
 				<Not bitis={sn(NOT_BITIS, fps)} />
