@@ -18,7 +18,7 @@ export const Sahne6Cumle: React.FC = () => {
 	const alt = giris(frame, sn(4.0, fps), 16);
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI, justifyContent: 'center', alignItems: 'center'}}>
-			<Zemin />
+			<Zemin bas={70} />
 			<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, marginTop: -120}}>
 				{SATIRLAR.map((s, i) => {
 					const b = sn(0.4 + i * 0.75, fps);

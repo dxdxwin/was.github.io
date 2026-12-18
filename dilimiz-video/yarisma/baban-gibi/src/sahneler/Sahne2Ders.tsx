@@ -7,9 +7,9 @@ import {giris, sn} from "../sohbet/zaman";
 import {RENK, YAZI} from '../tema';
 import {TdkKarti} from './TdkKarti';
 
-// SAHNE 2: Virgül dersi. Usta atölyede çakar, ardından virgül iki kelime öteye taşınır.
-const USTA = 2.3; // Usta videosunun süresi
-const TASI = 11.0; // virgülün havalandığı an
+// SAHNE 2: Virgül dersi. Ahmet'in el yazısı çekimiyle açılır, ardından virgül iki kelime öteye taşınır.
+const USTA = 2.3; // açılıştaki el yazısı çekiminin süresi
+const TASI = 8.4; // virgülün havalandığı an
 const UCUS = 1.4; // uçuş süresi
 
 // Satır yerleşimi (Inter 800, 96 px). Genişlikler yazı tipinden ölçüldü.
@@ -72,7 +72,7 @@ export const Sahne2Ders: React.FC = () => {
 
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
-			<Zemin />
+			<Zemin bas={30} />
 			{/* Başlık */}
 			<div
 				style={{
@@ -120,7 +120,7 @@ export const Sahne2Ders: React.FC = () => {
 			<AnlamKarti y={1060} gorunur={kartA} renk={RENK.kirmizi} isaret="✗" baslik="Virgül burada olunca:" metin="“Baban eşek, sen onun gibi olma.”" />
 			<AnlamKarti y={1060} gorunur={kartB} renk={RENK.yesil} isaret="✓" baslik="Virgül buraya taşınınca:" metin="“Baban gibi adam ol.”" />
 
-			<Sequence from={sn(19.2, fps)} layout="none">
+			<Sequence from={sn(16.0, fps)} layout="none">
 				<TdkKarti
 					y={1290}
 					kural="Sıralı cümleleri birbirinden ayırmak için virgül konur."
@@ -128,7 +128,7 @@ export const Sahne2Ders: React.FC = () => {
 				/>
 			</Sequence>
 
-			{/* Usta'nın atölyesi (başta) */}
+			{/* Ahmet'in el yazısı (başta) */}
 			<Sequence durationInFrames={sn(USTA, fps) + 8}>
 				<UstaGirisi bitis={sn(USTA, fps)} />
 			</Sequence>
@@ -138,8 +138,8 @@ export const Sahne2Ders: React.FC = () => {
 			<Altyazi
 				satirlar={[
 					{metin: 'Anneannem babama hakaret etmedi. Sadece virgülü yanlış yere koydu.', bas: USTA + 0.8, bit: USTA + 4.8, ses: 'anlatim/4.wav'},
-					{metin: 'Virgülü iki kelime öteye taşıyınca cümle “Baban gibi adam ol.” oluyor.', bas: 12.4, bit: 17.0, ses: 'anlatim/5.wav'},
-					{metin: 'Kelimeler aynı, anlam tam tersi.', bas: 17.1, bit: 20.3, ses: 'anlatim/6.wav'},
+					{metin: 'Virgülü iki kelime öteye taşıyınca cümle “Baban gibi adam ol.” oluyor.', bas: 9.9, bit: 14.6, ses: 'anlatim/5.wav'},
+					{metin: 'Kelimeler aynı, anlam tam tersi.', bas: 14.7, bit: 17.9, ses: 'anlatim/6.wav'},
 				]}
 			/>
 		</AbsoluteFill>
@@ -153,7 +153,7 @@ const UstaGirisi: React.FC<{readonly bitis: number}> = ({bitis}) => {
 	return (
 		<AbsoluteFill style={{opacity: sol, background: '#000'}}>
 			<AbsoluteFill style={{scale: String(yakin)}}>
-				<Video src={staticFile('hazir/usta.mp4')} volume={0.8} />
+				<Video src={staticFile('hazir/yazi_net.mp4')} muted trimBefore={30 * 8} playbackRate={1.6} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			</AbsoluteFill>
 			<div
 				style={{
@@ -179,7 +179,7 @@ const UstaGirisi: React.FC<{readonly bitis: number}> = ({bitis}) => {
 						border: `3px solid ${RENK.altin}`,
 					}}
 				>
-					VİRGÜL ATÖLYESİ
+					AYNI CÜMLE, KÂĞITTA
 				</div>
 			</div>
 		</AbsoluteFill>

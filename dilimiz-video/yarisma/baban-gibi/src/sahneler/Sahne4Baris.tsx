@@ -6,7 +6,7 @@ import {GercekKayit} from '../ortak/GercekKayit';
 import {giris, sn} from '../sohbet/zaman';
 import {ELYAZISI, RENK, YAZI} from '../tema';
 
-const NOT_BITIS = 11.5; // notun ekranda kaldığı süre
+const NOT_BITIS = 7.5; // notun ekranda kaldığı süre
 
 // SAHNE 4: Ertesi sabah. Buzdolabındaki not, sonra Babam gruba geri döner.
 // Anneannenin gerçek not fotoğrafı gelince: <Not fotograf="foto/not.jpg" />
@@ -35,7 +35,7 @@ const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bi
 	const kagit = giris(frame, sn(1.4, fps), 22);
 	const yakin = interpolate(frame, [sn(1.4, fps), bitis], [1.0, 1.12], {easing: Easing.inOut(Easing.quad), extrapolateRight: 'clamp'});
 	const sol = interpolate(frame, [bitis - 2, bitis + 10], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-	const vurgu = giris(frame, sn(6.5, fps), 14);
+	const vurgu = giris(frame, sn(4.6, fps), 14);
 	return (
 		<AbsoluteFill style={{opacity: sol, background: 'linear-gradient(180deg,#DCE3EA 0%,#C9D2DC 100%)'}}>
 			{/* buzdolabı kapağı: hafif dikey parlama */}

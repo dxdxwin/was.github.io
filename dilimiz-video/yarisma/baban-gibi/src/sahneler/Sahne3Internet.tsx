@@ -12,7 +12,7 @@ export const Sahne3Internet: React.FC = () => {
 	const {fps} = useVideoConfig();
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
-			<Zemin />
+			<Zemin bas={50} />
 			<div
 				style={{
 					position: 'absolute',
@@ -31,8 +31,8 @@ export const Sahne3Internet: React.FC = () => {
 			</div>
 			<YorumKarti
 				y={450}
-				bas={1.2}
-				virgulZamani={5.6}
+				bas={1.0}
+				virgulZamani={4.6}
 				kullanici="okur_34"
 				ozne="Komşu"
 				devam=" kızına seslendi."
@@ -41,15 +41,15 @@ export const Sahne3Internet: React.FC = () => {
 			/>
 			<YorumKarti
 				y={850}
-				bas={9.2}
-				virgulZamani={12.8}
+				bas={7.4}
+				virgulZamani={10.6}
 				kullanici="gunluk.notlar"
 				ozne="Yaşlı"
 				devam=" adama baktı."
 				anlamOnce="Biri, yaşlı adama baktı."
 				anlamSonra="Yaşlı kişi, adama baktı."
 			/>
-			<Sequence from={sn(16.6, fps)} layout="none">
+			<Sequence from={sn(13.4, fps)} layout="none">
 				<TdkKarti
 					y={1250}
 					kural="Anlam karışıklığına yol açabilecek durumlarda özneden sonra virgül konur."
@@ -67,7 +67,7 @@ export const Sahne3Internet: React.FC = () => {
 			<AbsoluteFill
 				style={{
 					background: '#000',
-					opacity: interpolate(frame, [sn(23.2, fps), sn(24, fps)], [0, 0.3], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+					opacity: interpolate(frame, [sn(18.2, fps), sn(19, fps)], [0, 0.3], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
 				}}
 			/>
 		</AbsoluteFill>

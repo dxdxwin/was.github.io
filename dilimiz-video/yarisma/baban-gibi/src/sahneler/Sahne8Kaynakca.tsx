@@ -7,6 +7,9 @@ const KAYNAKLAR = [
 	'Türk Dil Kurumu, Yazım Kılavuzu: Virgül (yazimkilavuzu.tdk.gov.tr)',
 	'Türk Dil Kurumu, Güncel Türkçe Sözlük (sozluk.gov.tr)',
 	'MEB, Dilimizin Zenginlikleri Projesi “Sözlük Özgürlüktür” Uygulama Kılavuzu (2026)',
+	'Müzik: Kevin MacLeod (incompetech.com), “Carefree” ve “Heartwarming”, CC BY 4.0',
+	'Ses efektleri: Kenney (kenney.nl), CC0',
+	'Ekran kaydı ve el yazısı görüntüleri: Ahmet Çınar Çardak (kendi çekimi)',
 ];
 
 // SAHNE 8: Kaynakça ve hazırlayan
@@ -14,7 +17,7 @@ export const Sahne8Kaynakca: React.FC = () => {
 	const frame = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
-			<Zemin />
+			<Zemin bas={10} />
 			<div style={{position: 'absolute', top: 300, left: 100, right: 100}}>
 				<div style={{color: RENK.altin, fontWeight: 800, fontSize: 50, letterSpacing: 6, opacity: giris(frame, 0, 12)}}>KAYNAKÇA</div>
 				{KAYNAKLAR.map((k, i) => {

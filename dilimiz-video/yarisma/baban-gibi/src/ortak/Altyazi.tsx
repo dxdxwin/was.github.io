@@ -47,7 +47,7 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 										maxWidth: 920,
 									}}
 								>
-									{s.metin}
+									<Kelimeler metin={s.metin} ilerleme={s.ses ? (frame - b) / Math.max(1, e - b - 10) : 2} />
 								</div>
 							</div>
 						) : null}
@@ -57,6 +57,39 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 							</Sequence>
 						) : null}
 					</div>
+				);
+			})}
+		</>
+	);
+};
+
+// Kelime kelime vurgu: konuşma ilerledikçe kelimeler sırayla altın renge döner (karaoke).
+const Kelimeler: React.FC<{readonly metin: string; readonly ilerleme: number}> = ({metin, ilerleme}) => {
+	const kelimeler = metin.split(' ');
+	const toplam = metin.replace(/ /g, '').length;
+	let birikim = 0;
+	return (
+		<>
+			{kelimeler.map((k, i) => {
+				const bas = birikim / toplam;
+				birikim += k.length;
+				const bit = birikim / toplam;
+				const simdi = ilerleme >= bas && ilerleme < bit;
+				const gecti = ilerleme >= bit;
+				return (
+					<span
+						key={i}
+						style={{
+							color: simdi ? RENK.altin : RENK.yazi,
+							opacity: gecti || simdi ? 1 : 0.55,
+							display: 'inline-block',
+							scale: simdi ? '1.08' : '1',
+							transition: 'none',
+						}}
+					>
+						{k}
+						{i < kelimeler.length - 1 ? '\u00A0' : ''}
+					</span>
 				);
 			})}
 		</>

@@ -1,6 +1,8 @@
 import {Composition, Folder} from 'remotion';
 import {BabanGibi} from './Video';
+import {Sahne0Kanca} from './sahneler/Sahne0Kanca';
 import {Sahne1Grup} from './sahneler/Sahne1Grup';
+import {Sahne5Test} from './sahneler/Sahne5Test';
 import {Sahne2Ders} from './sahneler/Sahne2Ders';
 import {Sahne3Internet} from './sahneler/Sahne3Internet';
 import {Sahne4Baris} from './sahneler/Sahne4Baris';
@@ -13,6 +15,8 @@ export const RemotionRoot: React.FC = () => {
 		<>
 			<Composition id="BabanGibi" component={BabanGibi} durationInFrames={TOPLAM} fps={30} width={1080} height={1920} />
 			<Folder name="Sahneler">
+				<Composition id="Sahne0-Kanca" component={Sahne0Kanca} durationInFrames={kare(SAHNE.kanca)} fps={30} width={1080} height={1920} />
+				<Composition id="Sahne5-Test" component={Sahne5Test} durationInFrames={kare(SAHNE.test)} fps={30} width={1080} height={1920} />
 				<Composition id="Sahne1-Grup" component={Sahne1Grup} durationInFrames={kare(SAHNE.grup)} fps={30} width={1080} height={1920} />
 				<Composition id="Sahne2-Ders" component={Sahne2Ders} durationInFrames={kare(SAHNE.ders)} fps={30} width={1080} height={1920} />
 				<Composition id="Sahne3-Internet" component={Sahne3Internet} durationInFrames={kare(SAHNE.internet)} fps={30} width={1080} height={1920} />

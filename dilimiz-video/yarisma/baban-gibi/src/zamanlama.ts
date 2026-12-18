@@ -3,14 +3,16 @@ export const FPS = 30;
 export const GECIS = 12; // sahneler arası yumuşak geçiş (kare)
 
 export const SAHNE = {
-	giris: 5.5,
-	grup: 42.2,
-	ders: 26,
-	internet: 24,
-	baris: 18.5,
+	kanca: 3.4,
+	giris: 3.0,
+	grup: 29.9,
+	ders: 22,
+	internet: 19.5,
+	test: 16.5,
+	baris: 14.5,
 	cumle: 7.5,
 	kapanis: 4,
-	kaynakca: 6.5,
+	kaynakca: 6,
 } as const;
 
 export type SahneAdi = keyof typeof SAHNE;
