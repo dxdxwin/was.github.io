@@ -1,7 +1,7 @@
 import {Video} from '@remotion/media';
 import {AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Zemin} from '../sohbet/Zemin';
-import {RENK, YAZI} from '../tema';
+import {YAZI} from '../tema';
 
 // Ahmet'in arkadaşlarıyla çektiği gerçek WhatsApp ekran kaydı.
 // Video 1080x1920, tam ekran. Sadece profil fotoğrafları bulanık.
@@ -60,37 +60,6 @@ export const GercekKayit: React.FC<{readonly src: string; readonly yakin?: Yakin
 			>
 				<div style={{position: 'absolute', inset: 0, scale: String(s), translate: `${sx}px ${sy}px`, transformOrigin: yakin && k > 0 ? `${ox}px ${oy}px` : '50% 85%'}}>
 					<Video src={staticFile(src)} muted style={{width: '100%', height: '100%'}} />
-				</div>
-				{k > 0 ? (
-					<div
-						style={{
-							position: 'absolute',
-							inset: 0,
-							opacity: k,
-							background: `radial-gradient(ellipse 70% 14% at ${ox}px ${oy}px, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 100%)`,
-						}}
-					/>
-				) : null}
-				<div
-					style={{
-						position: 'absolute',
-						right: 230,
-						top: 52,
-						background: 'rgba(5,9,22,0.78)',
-						border: `2px solid ${RENK.altin}`,
-						color: RENK.altin,
-						fontWeight: 800,
-						fontSize: 24,
-						letterSpacing: 2,
-						padding: '8px 16px',
-						borderRadius: 14,
-						display: 'flex',
-						alignItems: 'center',
-						gap: 10,
-					}}
-				>
-					<span style={{width: 12, height: 12, borderRadius: 6, background: RENK.kirmizi}} />
-					GERÇEK KAYIT
 				</div>
 			</div>
 		</AbsoluteFill>

@@ -6,10 +6,10 @@ import {RENK, YAZI} from '../tema';
 
 // SAHNE 6: Videonun ana cümlesi.
 const SATIRLAR = [
-	{metin: 'Bir virgül', renk: RENK.altin},
+	{metin: 'Bir virgül', renk: RENK.yazi},
 	{metin: 'bir aileyi', renk: RENK.yazi},
-	{metin: 'küstürür de', renk: RENK.kirmizi},
-	{metin: 'barıştırır da.', renk: RENK.yesil},
+	{metin: 'küstürür de', renk: RENK.yazi},
+	{metin: 'barıştırır da.', renk: RENK.yazi},
 ];
 
 export const Sahne6Cumle: React.FC = () => {
@@ -32,11 +32,16 @@ export const Sahne6Cumle: React.FC = () => {
 								color: s.renk,
 								opacity: Math.min(1, g * 1.5),
 								translate: `0 ${(1 - g) * 50}px`,
-								filter: `blur(${(1 - Math.min(1, g)) * 10}px)`,
 								letterSpacing: -1,
 							}}
 						>
-							{s.metin}
+							{i === 0 ? (
+								<>
+									Bir <span style={{color: RENK.kirmizi}}>virgül</span>
+								</>
+							) : (
+								s.metin
+							)}
 						</div>
 					);
 				})}
@@ -45,13 +50,11 @@ export const Sahne6Cumle: React.FC = () => {
 				style={{
 					position: 'absolute',
 					bottom: 380,
-					color: RENK.yazi,
+					color: RENK.soluk,
 					fontSize: 48,
 					fontWeight: 600,
 					opacity: alt,
 					translate: `0 ${(1 - alt) * 20}px`,
-					borderTop: `3px solid ${RENK.altin}`,
-					paddingTop: 26,
 				}}
 			>
 				Göndermeden önce bir kez daha oku.

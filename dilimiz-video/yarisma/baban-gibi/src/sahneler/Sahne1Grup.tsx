@@ -28,11 +28,9 @@ export const Sahne1Grup: React.FC = () => {
 			<GercekKayit
 				src="hazir/grup_gercek.mp4"
 				yakin={{bas: M.donma - 0.1, bit: M.donma + 2.2, x: 470, y: 1650, olcek: 1.3}}
-				vurgular={[M.karne, M.aferin, M.ok, M.okDegil, M.tamam, M.saskin, M.esekMi, M.ayrildi, M.virgul]}
 				sarsinti={M.esek}
 			/>
-			<KirmiziFlas zaman={M.esek} />
-			<OkEtiketi bas={M.ok + 0.4} bit={M.okDegil + 1.4} />
+			<OkEtiketi bas={M.ok + 0.4} bit={M.okDegil - 0.45} />
 			<Altyazi
 				y={200}
 				satirlar={[
@@ -57,16 +55,6 @@ export const Sahne1Grup: React.FC = () => {
 	);
 };
 
-// "eşek" mesajı düşünce ekran kısa bir an kırmızı parlar
-const KirmiziFlas: React.FC<{readonly zaman: number}> = ({zaman}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
-	const b = sn(zaman, fps);
-	const o = interpolate(frame, [b, b + 2, b + 14], [0, 0.35, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-	if (o <= 0) return null;
-	return <AbsoluteFill style={{background: `radial-gradient(80% 60% at 50% 80%, rgba(233,39,44,${o}) 0%, rgba(233,39,44,${o * 0.4}) 100%)`}} />;
-};
-
 // Babam "ok" yazınca üstte çıkan düzeltme etiketi: ok → tamam
 const OkEtiketi: React.FC<{readonly bas: number; readonly bit: number}> = ({bas, bit}) => {
 	const frame = useCurrentFrame();
@@ -82,13 +70,11 @@ const OkEtiketi: React.FC<{readonly bas: number; readonly bit: number}> = ({bas,
 		<div
 			style={{
 				position: 'absolute',
-				top: 380,
-				left: 0,
-				right: 0,
+				top: 1528,
+				left: 410,
 				display: 'flex',
-				justifyContent: 'center',
 				opacity: Math.min(1, g * 1.5) * cik,
-				scale: String(0.7 + 0.3 * g),
+				
 				fontFamily: YAZI,
 			}}
 		>
@@ -97,11 +83,10 @@ const OkEtiketi: React.FC<{readonly bas: number; readonly bit: number}> = ({bas,
 					display: 'flex',
 					alignItems: 'center',
 					gap: 26,
-					background: 'rgba(5,9,22,0.9)',
-					border: `3px solid ${RENK.altin}`,
-					borderRadius: 30,
+					background: '#191919',
+					border: '2px solid rgba(238,235,227,0.3)',
+					borderRadius: 8,
 					padding: '22px 40px',
-					boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
 				}}
 			>
 				<div style={{position: 'relative', color: RENK.kirmizi, fontSize: 64, fontWeight: 800}}>
@@ -114,12 +99,11 @@ const OkEtiketi: React.FC<{readonly bas: number; readonly bit: number}> = ({bas,
 							height: 8,
 							width: `${ciz * 110}%`,
 							background: RENK.kirmizi,
-							borderRadius: 4,
-						}}
+													}}
 					/>
 				</div>
 				<div style={{color: RENK.soluk, fontSize: 54, fontWeight: 800}}>→</div>
-				<div style={{color: RENK.yesil, fontSize: 64, fontWeight: 800, scale: String(yeni), opacity: Math.min(1, yeni)}}>tamam ✓</div>
+				<div style={{color: RENK.yesil, fontSize: 64, fontWeight: 800, scale: String(yeni), opacity: Math.min(1, yeni)}}>tamam</div>
 			</div>
 		</div>
 	);

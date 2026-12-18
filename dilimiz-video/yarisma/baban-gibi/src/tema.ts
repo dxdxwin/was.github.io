@@ -13,17 +13,23 @@ loadFont({family: ELYAZISI, url: staticFile('fonts/Caveat-700.ttf'), weight: '70
 
 export const EMOJI = "'Noto Color Emoji'";
 
+// Üç renk: mürekkep (zemin, %60), kâğıt (yazı, %30), kırmızı kalem (vurgu, %10).
+// Kırmızı yalnızca virgülde ve yanlışta kullanılır.
+export const MUREKKEP = '#191919';
+export const KAGIT = '#EEEBE3';
+export const KALEM = '#D62828';
+
 export const RENK = {
-	zemin: '#0E1626',
-	zemin2: '#16223A',
-	gelen: '#1E2A42',
-	giden: '#FFC229',
-	gidenYazi: '#111A2D',
-	yazi: '#F2F5FA',
-	soluk: '#8C9AB3',
-	kirmizi: '#E9272C',
-	yesil: '#13C49A',
-	altin: '#FFC229',
+	zemin: MUREKKEP,
+	zemin2: MUREKKEP,
+	gelen: MUREKKEP,
+	giden: KAGIT,
+	gidenYazi: MUREKKEP,
+	yazi: KAGIT,
+	soluk: 'rgba(238,235,227,0.6)',
+	kirmizi: KALEM,
+	yesil: KAGIT,
+	altin: KAGIT,
 } as const;
 
 // Kim hangi renkte görünür

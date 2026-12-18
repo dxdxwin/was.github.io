@@ -1,4 +1,4 @@
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Zemin} from '../sohbet/Zemin';
 import {giris} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
@@ -17,24 +17,22 @@ export const Sahne8Kaynakca: React.FC = () => {
 	const frame = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
-			<Zemin bas={10} />
+			<Zemin video={false} />
 			<div style={{position: 'absolute', top: 300, left: 100, right: 100}}>
-				<div style={{color: RENK.altin, fontWeight: 800, fontSize: 50, letterSpacing: 6, opacity: giris(frame, 0, 12)}}>KAYNAKÇA</div>
+				<div style={{color: RENK.yazi, fontWeight: 700, fontSize: 50, opacity: giris(frame, 0, 12)}}>Kaynakça</div>
 				{KAYNAKLAR.map((k, i) => {
 					const g = giris(frame, 8 + i * 6, 14);
 					return (
 						<div
 							key={k}
 							style={{
-								color: RENK.yazi,
+								color: RENK.soluk,
 								fontSize: 38,
 								fontWeight: 500,
 								lineHeight: 1.35,
 								marginTop: 34,
-								paddingLeft: 30,
-								borderLeft: `5px solid ${RENK.altin}`,
 								opacity: g,
-								translate: `${(1 - g) * -30}px 0`,
+								
 							}}
 						>
 							{k}
@@ -42,7 +40,7 @@ export const Sahne8Kaynakca: React.FC = () => {
 					);
 				})}
 				<div style={{marginTop: 110, opacity: giris(frame, 34, 14)}}>
-					<div style={{color: RENK.altin, fontWeight: 800, fontSize: 40, letterSpacing: 5}}>HAZIRLAYAN</div>
+					<div style={{color: RENK.soluk, fontWeight: 600, fontSize: 38}}>Hazırlayan</div>
 					<div style={{color: RENK.yazi, fontSize: 46, fontWeight: 700, marginTop: 16}}>Ahmet Çınar Çardak · 10/A</div>
 					<div style={{color: RENK.soluk, fontSize: 36, fontWeight: 500, marginTop: 10, lineHeight: 1.35}}>
 						Payas Mesleki ve Teknik Anadolu Lisesi
@@ -51,10 +49,6 @@ export const Sahne8Kaynakca: React.FC = () => {
 					</div>
 				</div>
 			</div>
-			<Img
-				src={staticFile('logo.png')}
-				style={{position: 'absolute', bottom: 150, left: 440, width: 200, height: 200, opacity: giris(frame, 40, 14)}}
-			/>
 		</AbsoluteFill>
 	);
 };

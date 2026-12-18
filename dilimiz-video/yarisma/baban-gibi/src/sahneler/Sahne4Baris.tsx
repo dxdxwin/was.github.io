@@ -4,7 +4,7 @@ import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
 import {GercekKayit} from '../ortak/GercekKayit';
 import {giris, sn} from '../sohbet/zaman';
-import {ELYAZISI, RENK, YAZI} from '../tema';
+import {ELYAZISI, KAGIT, KALEM, MUREKKEP, YAZI} from '../tema';
 
 const NOT_BITIS = 7.5; // notun ekranda kaldığı süre
 
@@ -31,31 +31,12 @@ export const Sahne4Baris: React.FC = () => {
 const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bitis, fotograf}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const yazi = giris(frame, 0, 14);
 	const kagit = giris(frame, sn(1.4, fps), 22);
 	const yakin = interpolate(frame, [sn(1.4, fps), bitis], [1.0, 1.12], {easing: Easing.inOut(Easing.quad), extrapolateRight: 'clamp'});
 	const sol = interpolate(frame, [bitis - 2, bitis + 10], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	const vurgu = giris(frame, sn(4.6, fps), 14);
 	return (
-		<AbsoluteFill style={{opacity: sol, background: 'linear-gradient(180deg,#DCE3EA 0%,#C9D2DC 100%)'}}>
-			{/* buzdolabı kapağı: hafif dikey parlama */}
-			<AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 30%, rgba(255,255,255,0) 55%)'}} />
-			<div
-				style={{
-					position: 'absolute',
-					top: 260,
-					left: 0,
-					right: 0,
-					textAlign: 'center',
-					color: '#2B3A55',
-					fontWeight: 800,
-					fontSize: 52,
-					letterSpacing: 4,
-					opacity: yazi,
-				}}
-			>
-				ERTESİ SABAH…
-			</div>
+		<AbsoluteFill style={{opacity: sol, background: MUREKKEP}}>
 			<AbsoluteFill style={{scale: String(yakin), transformOrigin: '50% 48%'}}>
 				<div
 					style={{
@@ -67,8 +48,7 @@ const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bi
 						rotate: `${-2.5 + (1 - kagit) * -6}deg`,
 						translate: `0 ${(1 - kagit) * 120}px`,
 						opacity: kagit,
-						background: fotograf ? '#000' : '#FFF8E6',
-						boxShadow: '0 30px 60px rgba(20,30,50,0.35)',
+						background: fotograf ? '#000' : KAGIT,
 						borderRadius: 6,
 						overflow: 'hidden',
 					}}
@@ -82,8 +62,8 @@ const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bi
 								fontFamily: ELYAZISI,
 								fontSize: 82,
 								lineHeight: 1.35,
-								color: '#24305E',
-								backgroundImage: 'repeating-linear-gradient(transparent 0 109px, rgba(60,90,160,0.18) 109px 111px)',
+								color: MUREKKEP,
+								backgroundImage: 'repeating-linear-gradient(transparent 0 109px, rgba(25,25,25,0.12) 109px 111px)',
 								height: '100%',
 							}}
 						>
@@ -92,7 +72,7 @@ const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bi
 							Virgülü yanlış yere koymuşum. Doğrusu şu:
 							<br />
 							Oku da adam ol baban gibi
-							<span style={{color: vurgu > 0.5 ? '#C0392B' : '#24305E', fontSize: 82 + 30 * vurgu}}>,</span> eşek olma.
+							<span style={{color: vurgu > 0.5 ? KALEM : MUREKKEP, fontSize: 82 + 30 * vurgu}}>,</span> eşek olma.
 							<br />
 							Torunum sana benzesin.
 							<br />
@@ -109,8 +89,7 @@ const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bi
 						width: 84,
 						height: 84,
 						borderRadius: 42,
-						background: `radial-gradient(circle at 35% 30%, #FF6B6B, ${RENK.kirmizi} 60%, #8E1518)`,
-						boxShadow: '0 8px 16px rgba(0,0,0,0.35)',
+						background: KALEM,
 						opacity: kagit,
 					}}
 				/>

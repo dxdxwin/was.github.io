@@ -29,13 +29,11 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 									display: 'flex',
 									justifyContent: 'center',
 									opacity: g,
-									translate: `0 ${(1 - g) * 14}px`,
-								}}
+																	}}
 							>
 								<div
 									style={{
-										background: 'rgba(5,9,22,0.82)',
-										border: '2px solid rgba(255,194,41,0.35)',
+										background: 'rgba(25,25,25,0.88)',
 										color: RENK.yazi,
 										fontFamily: YAZI,
 										fontWeight: 600,
@@ -43,11 +41,11 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 										lineHeight: 1.3,
 										textAlign: 'center',
 										padding: '18px 34px',
-										borderRadius: 26,
+										borderRadius: 8,
 										maxWidth: 920,
 									}}
 								>
-									<Kelimeler metin={s.metin} ilerleme={s.ses ? (frame - b) / Math.max(1, e - b - 10) : 2} />
+									{s.metin}
 								</div>
 							</div>
 						) : null}
@@ -57,39 +55,6 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 							</Sequence>
 						) : null}
 					</div>
-				);
-			})}
-		</>
-	);
-};
-
-// Kelime kelime vurgu: konuşma ilerledikçe kelimeler sırayla altın renge döner (karaoke).
-const Kelimeler: React.FC<{readonly metin: string; readonly ilerleme: number}> = ({metin, ilerleme}) => {
-	const kelimeler = metin.split(' ');
-	const toplam = metin.replace(/ /g, '').length;
-	let birikim = 0;
-	return (
-		<>
-			{kelimeler.map((k, i) => {
-				const bas = birikim / toplam;
-				birikim += k.length;
-				const bit = birikim / toplam;
-				const simdi = ilerleme >= bas && ilerleme < bit;
-				const gecti = ilerleme >= bit;
-				return (
-					<span
-						key={i}
-						style={{
-							color: simdi ? RENK.altin : RENK.yazi,
-							opacity: gecti || simdi ? 1 : 0.55,
-							display: 'inline-block',
-							scale: simdi ? '1.08' : '1',
-							transition: 'none',
-						}}
-					>
-						{k}
-						{i < kelimeler.length - 1 ? '\u00A0' : ''}
-					</span>
 				);
 			})}
 		</>

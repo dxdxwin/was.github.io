@@ -2,7 +2,7 @@ import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} fr
 import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
 import {Zemin} from '../sohbet/Zemin';
-import {giris, sn, yay} from '../sohbet/zaman';
+import {sn, yay} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 import {TdkKarti} from './TdkKarti';
 
@@ -22,7 +22,6 @@ const Y1 = 560;
 export const Sahne5Test: React.FC = () => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const baslik = giris(frame, 0, 12);
 	const cumle = yay(frame, sn(0.3, fps), 16);
 	const d = sn(DUS, fps);
 	const dus = interpolate(frame, [d, d + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -30,23 +29,6 @@ export const Sahne5Test: React.FC = () => {
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Zemin bas={60} />
-			<div
-				style={{
-					position: 'absolute',
-					top: 330,
-					left: 0,
-					right: 0,
-					textAlign: 'center',
-					color: RENK.altin,
-					fontWeight: 800,
-					fontSize: 54,
-					letterSpacing: 4,
-					opacity: baslik,
-					scale: String(0.8 + 0.2 * baslik),
-				}}
-			>
-				SENCE VİRGÜL NEREYE?
-			</div>
 
 			{/* Cümle */}
 			<div style={{position: 'absolute', left: 0, right: 0, top: Y1, opacity: cumle, scale: String(0.85 + 0.15 * cumle)}}>
@@ -60,10 +42,9 @@ export const Sahne5Test: React.FC = () => {
 						top: interpolate(dus, [0, 1], [-420, 0]),
 						fontSize: 110,
 						fontWeight: 800,
-						color: RENK.yesil,
+						color: RENK.kirmizi,
 						opacity: dus > 0 ? 1 : 0,
 						scale: String(1 + 0.8 * Math.sin(zipla * Math.PI) * (1 - zipla * 0.5)),
-						textShadow: `0 0 30px ${RENK.yesil}`,
 					}}
 				>
 					,
@@ -77,8 +58,8 @@ export const Sahne5Test: React.FC = () => {
 							top: 30,
 							width: 34,
 							height: 110,
-							borderRadius: 10,
-							border: `4px dashed ${RENK.altin}`,
+							borderRadius: 4,
+							border: `4px dashed ${RENK.soluk}`,
 							opacity: frame > sn(1.0, fps) ? 0.4 + 0.6 * Math.abs(Math.sin(frame / 6)) : 0,
 						}}
 					/>
@@ -104,19 +85,14 @@ export const Sahne5Test: React.FC = () => {
 					>
 						<div
 							style={{
-								width: 200,
-								height: 200,
-								borderRadius: 100,
-								border: `8px solid ${RENK.altin}`,
-								color: RENK.altin,
-								fontSize: 120,
+								color: RENK.yazi,
+								fontSize: 160,
 								fontWeight: 800,
 								display: 'flex',
 								alignItems: 'center',
 								justifyContent: 'center',
 								scale: String(0.5 + 0.5 * g),
 								opacity: Math.min(1, g * 2),
-								background: 'rgba(5,9,22,0.6)',
 							}}
 						>
 							{3 - i}
@@ -125,8 +101,8 @@ export const Sahne5Test: React.FC = () => {
 				);
 			})}
 
-			<Kart y={920} bas={YANLIS} renk={RENK.kirmizi} isaret="✗" ust="Virgül yoksa:" alt="Çocukları yiyoruz! 😱" />
-			<Kart y={1130} bas={DOGRU} renk={RENK.yesil} isaret="✓" ust="Yemek yiyelim, çocuklar." alt="Çocuklara sesleniyoruz." />
+			<Kart y={920} bas={YANLIS} renk={RENK.kirmizi} isaret="" ust="Virgül yoksa:" alt="Çocukları yiyoruz!" />
+			<Kart y={1130} bas={DOGRU} renk={RENK.yesil} isaret="" ust="Yemek yiyelim, çocuklar." alt="Çocuklara sesleniyoruz." />
 
 			<Sequence from={sn(TDK, fps)} layout="none">
 				<TdkKarti y={1350} kural="Hitap için kullanılan kelimelerden sonra virgül konur." ornek="Anneanne, virgül!" />
@@ -144,9 +120,9 @@ export const Sahne5Test: React.FC = () => {
 			<Altyazi
 				y={1660}
 				satirlar={[
-					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.4, bit: 3.9},
-					{metin: 'Virgül olmazsa çocukları yiyoruz!', bas: YANLIS + 0.2, bit: DOGRU + 2.6},
-					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 15.6},
+					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.4, bit: 3.9, ses: 'anlatim/12.wav'},
+					{metin: 'Virgül olmazsa çocukları yiyoruz!', bas: YANLIS + 0.2, bit: DOGRU + 2.6, ses: 'anlatim/13.wav'},
+					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 15.6, ses: 'anlatim/14.wav'},
 				]}
 			/>
 		</AbsoluteFill>
@@ -169,41 +145,17 @@ const Kart: React.FC<{
 		<div
 			style={{
 				position: 'absolute',
-				left: 90,
+				left: 110,
 				right: 90,
 				top: y,
 				opacity: Math.min(1, g * 1.5),
-				translate: `${(1 - g) * 80}px 0`,
-				background: 'rgba(5,9,22,0.78)',
-				border: `3px solid ${renk}`,
-				borderRadius: 30,
-				padding: '24px 34px',
-				display: 'flex',
-				gap: 26,
-				alignItems: 'center',
+				translate: `0 ${(1 - Math.min(1, g)) * 20}px`,
+				borderLeft: `6px solid ${renk}`,
+				paddingLeft: 32,
 			}}
 		>
-			<div
-				style={{
-					width: 80,
-					height: 80,
-					borderRadius: 40,
-					background: renk,
-					color: 'white',
-					fontSize: 50,
-					fontWeight: 800,
-					display: 'flex',
-					alignItems: 'center',
-					justifyContent: 'center',
-					flexShrink: 0,
-				}}
-			>
-				{isaret}
-			</div>
-			<div>
-				<div style={{color: RENK.soluk, fontSize: 36, fontWeight: 700}}>{ust}</div>
-				<div style={{color: RENK.yazi, fontSize: 50, fontWeight: 800, marginTop: 4}}>{alt}</div>
-			</div>
+			<div style={{color: RENK.soluk, fontSize: 36, fontWeight: 600}}>{ust}</div>
+			<div style={{color: RENK.yazi, fontSize: 50, fontWeight: 700, marginTop: 4}}>{alt}</div>
 		</div>
 	);
 };

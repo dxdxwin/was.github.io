@@ -13,24 +13,8 @@ export const Sahne3Internet: React.FC = () => {
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Zemin bas={50} />
-			<div
-				style={{
-					position: 'absolute',
-					top: 320,
-					left: 0,
-					right: 0,
-					textAlign: 'center',
-					color: RENK.altin,
-					fontWeight: 800,
-					fontSize: 46,
-					letterSpacing: 6,
-					opacity: giris(frame, 0, 12),
-				}}
-			>
-				İNTERNETTE HER GÜN
-			</div>
 			<YorumKarti
-				y={450}
+				y={420}
 				bas={1.0}
 				virgulZamani={4.6}
 				kullanici="okur_34"
@@ -40,7 +24,7 @@ export const Sahne3Internet: React.FC = () => {
 				anlamSonra="Komşu, kendi kızına seslendi."
 			/>
 			<YorumKarti
-				y={850}
+				y={780}
 				bas={7.4}
 				virgulZamani={10.6}
 				kullanici="gunluk.notlar"
@@ -51,7 +35,7 @@ export const Sahne3Internet: React.FC = () => {
 			/>
 			<Sequence from={sn(13.4, fps)} layout="none">
 				<TdkKarti
-					y={1250}
+					y={1180}
 					kural="Anlam karışıklığına yol açabilecek durumlarda özneden sonra virgül konur."
 					ornek="Komşu, kızına seslendi."
 				/>
@@ -103,41 +87,18 @@ const YorumKarti: React.FC<{
 				right: 70,
 				top: y,
 				opacity: Math.min(1, g * 1.5),
-				translate: `0 ${(1 - g) * 60}px`,
-				scale: String(0.92 + 0.08 * g),
-				background: '#18233A',
-				borderRadius: 34,
-				padding: '30px 38px 34px',
-				boxShadow: `0 18px 40px rgba(0,0,0,0.35), 0 0 0 ${3 * vurgu}px ${RENK.yesil}`,
+				translate: `0 ${(1 - g) * 24}px`,
+								borderLeft: '6px solid rgba(238,235,227,0.3)',
+				padding: '6px 0 10px 38px',
 			}}
 		>
-			<div style={{display: 'flex', alignItems: 'center', gap: 20}}>
-				<div
-					style={{
-						width: 70,
-						height: 70,
-						borderRadius: 35,
-						background: 'linear-gradient(135deg,#3B4F78,#24324F)',
-						color: RENK.yazi,
-						fontSize: 34,
-						fontWeight: 800,
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-					}}
-				>
-					{kullanici[0].toUpperCase()}
-				</div>
-				<div style={{color: RENK.yazi, fontSize: 34, fontWeight: 700}}>@{kullanici}</div>
-				<div style={{color: RENK.soluk, fontSize: 30, fontWeight: 500}}>· 2 dk</div>
-			</div>
-			<div style={{color: RENK.yazi, fontSize: 66, fontWeight: 700, marginTop: 20, display: 'flex', alignItems: 'baseline'}}>
+			<div style={{color: RENK.yazi, fontSize: 66, fontWeight: 700, display: 'flex', alignItems: 'baseline'}}>
 				<span>{ozne}</span>
 				<span
 					style={{
 						display: 'inline-block',
 						width: virgul * 22,
-						color: RENK.yesil,
+						color: RENK.kirmizi,
 						fontWeight: 800,
 						scale: String(0.3 + virgul * 0.7 + vurgu * 0.6),
 						transformOrigin: '30% 80%',
@@ -150,10 +111,10 @@ const YorumKarti: React.FC<{
 			</div>
 			<div style={{position: 'relative', height: 56, marginTop: 14}}>
 				<div style={{position: 'absolute', color: RENK.soluk, fontSize: 38, fontWeight: 600, opacity: anlamGider}}>
-					→ {anlamOnce}
+					{anlamOnce}
 				</div>
-				<div style={{position: 'absolute', color: RENK.yesil, fontSize: 38, fontWeight: 700, opacity: anlamDegis}}>
-					→ {anlamSonra}
+				<div style={{position: 'absolute', color: RENK.yazi, fontSize: 38, fontWeight: 600, opacity: anlamDegis}}>
+					{anlamSonra}
 				</div>
 			</div>
 			<Efekt ad="gelen" zaman={bas} ses={0.4} />

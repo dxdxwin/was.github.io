@@ -1,7 +1,8 @@
-import {Audio, Video} from '@remotion/media';
+import {Audio} from '@remotion/media';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
-import {AbsoluteFill, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {MUREKKEP} from './tema';
 import {Efekt} from './ortak/Efekt';
 import {Sahne0Kanca} from './sahneler/Sahne0Kanca';
 import {M, Sahne1Grup} from './sahneler/Sahne1Grup';
@@ -24,7 +25,7 @@ export const BabanGibi: React.FC = () => {
 		{ad: 'test', isim: 'Mini test', icerik: <Sahne5Test />},
 		{ad: 'baris', isim: 'Barışma', icerik: <Sahne4Baris />},
 		{ad: 'cumle', isim: 'Ana cümle', icerik: <Sahne6Cumle />},
-		{ad: 'kapanis', isim: 'Kapanış', icerik: <Video src={staticFile('hazir/kapanis.mp4')} volume={0.5} />},
+		{ad: 'kapanis', isim: 'Kapanış', icerik: <Logo />},
 		{ad: 'kaynakca', isim: 'Kaynakça', icerik: <Sahne8Kaynakca />},
 	];
 	return (
@@ -41,25 +42,26 @@ export const BabanGibi: React.FC = () => {
 			{sahneler.slice(1).map((s) =>
 				s.ad === 'kapanis' ? null : <Efekt key={`v${s.ad}`} ad="gecis" zaman={(baslangic(s.ad) - 4) / FPS} ses={0.35} />,
 			)}
-			<IlerlemeCubugu />
 			<Muzik />
 		</AbsoluteFill>
 	);
 };
 
-// Logo: eski 5,5 sn'lik giriş videosu hızlandırılır, üstüne kısa pizzicato jingle
+// Logo: düz zemin üzerinde okul amblemi (giriş jingle'ı ile)
 const LogoGirisi: React.FC = () => (
 	<AbsoluteFill>
-		<Video src={staticFile('hazir/giris.mp4')} muted playbackRate={1.85} />
+		<Logo />
 		<Audio src={staticFile('sesler/jingle.wav')} volume={0.55} />
 	</AbsoluteFill>
 );
 
-// Üstte ince ilerleme çubuğu
-const IlerlemeCubugu: React.FC = () => {
+const Logo: React.FC = () => {
 	const frame = useCurrentFrame();
+	const g = interpolate(frame, [0, 14], [0, 1], {extrapolateRight: 'clamp'});
 	return (
-		<div style={{position: 'absolute', top: 0, left: 0, height: 8, width: `${(frame / TOPLAM) * 100}%`, background: 'linear-gradient(90deg,#FFC229,#FFDD7A)', boxShadow: '0 0 12px rgba(255,194,41,0.7)'}} />
+		<AbsoluteFill style={{background: MUREKKEP, justifyContent: 'center', alignItems: 'center'}}>
+			<Img src={staticFile('logo.png')} style={{width: 380, height: 380, opacity: g, scale: String(0.96 + 0.04 * g)}} />
+		</AbsoluteFill>
 	);
 };
 
@@ -73,6 +75,9 @@ const ANLATIM: [SahneAdi, number, number][] = [
 	['ders', 14.7, 3.05],
 	['internet', 0.8, 3.95],
 	['internet', 4.9, 2.7],
+	['test', 0.4, 2.15],
+	['test', 5.1, 2.05],
+	['test', 10.0, 4.2],
 	['baris', 1.0, 2.8],
 	['cumle', 0.3, 3.45],
 	['cumle', 4.0, 3.1],

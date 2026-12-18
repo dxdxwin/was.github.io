@@ -36,16 +36,14 @@ export const Sahne2Ders: React.FC = () => {
 	const x = interpolate(yatay, [0, 1], [SOL + GENISLIK.s1 + 2, SOL + GENISLIK.s2 + 2]);
 	const y = interpolate(ilerle, [0, 1], [SATIR[0], SATIR[1]]) - Math.sin(ilerle * Math.PI) * 350;
 	const buyu = 1 + Math.sin(ilerle * Math.PI) * 0.9;
-	const virgulRenk = ilerle < 0.5 ? RENK.kirmizi : RENK.yesil;
+	const virgulRenk = RENK.kirmizi;
 
 	const yazi = (i: number) => giris(frame, sn(USTA + 0.3 + i * 0.25, fps), 14);
 	const kartA = giris(frame, sn(USTA + 1.4, fps), 14) * eskiGider;
 	const kartB = sonra;
 
 	const grup = (renk: string, gorunur: number): React.CSSProperties => ({
-		background: `rgba(${renk},${0.16 * gorunur})`,
-		boxShadow: `inset 8px 0 0 rgba(${renk},${gorunur})`,
-		borderRadius: 18,
+		boxShadow: `inset 6px 0 0 rgba(${renk},${gorunur})`,
 	});
 
 	const kelime = (metin: string, i: number, extra: React.CSSProperties) => (
@@ -73,28 +71,10 @@ export const Sahne2Ders: React.FC = () => {
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Zemin bas={30} />
-			{/* Başlık */}
-			<div
-				style={{
-					position: 'absolute',
-					top: 330,
-					left: 0,
-					right: 0,
-					textAlign: 'center',
-					color: RENK.altin,
-					fontWeight: 800,
-					fontSize: 46,
-					letterSpacing: 6,
-					opacity: giris(frame, sn(USTA + 0.1, fps), 12),
-				}}
-			>
-				AYNI KELİMELER · İKİ ANLAM
-			</div>
-
 			{/* Satırlar: önce 2+3 kırmızı grup (yanlış), sonra 1+2 yeşil grup (doğru) */}
-			{kelime('Oku da adam ol', 0, grup('19,196,154', kartB))}
-			{kelime('baban gibi', 1, ilerle < 0.5 ? grup('233,39,44', 1 - sonra) : grup('19,196,154', kartB))}
-			{kelime('eşek olma.', 2, grup('233,39,44', 1 - sonra))}
+			{kelime('Oku da adam ol', 0, grup('238,235,227', kartB))}
+			{kelime('baban gibi', 1, ilerle < 0.5 ? grup('214,40,40', 1 - sonra) : grup('238,235,227', kartB))}
+			{kelime('eşek olma.', 2, grup('214,40,40', 1 - sonra))}
 
 			{/* Uçan virgül */}
 			<div
@@ -110,15 +90,14 @@ export const Sahne2Ders: React.FC = () => {
 					color: virgulRenk,
 					scale: String(buyu),
 					opacity: yazi(0),
-					textShadow: ilerle > 0 && ilerle < 1 ? `0 0 30px ${virgulRenk}` : 'none',
 				}}
 			>
 				,
 			</div>
 
 			{/* Anlam kartları */}
-			<AnlamKarti y={1060} gorunur={kartA} renk={RENK.kirmizi} isaret="✗" baslik="Virgül burada olunca:" metin="“Baban eşek, sen onun gibi olma.”" />
-			<AnlamKarti y={1060} gorunur={kartB} renk={RENK.yesil} isaret="✓" baslik="Virgül buraya taşınınca:" metin="“Baban gibi adam ol.”" />
+			<AnlamKarti y={1060} gorunur={kartA} renk={RENK.kirmizi} isaret="" baslik="" metin="“Baban eşek, sen onun gibi olma.”" />
+			<AnlamKarti y={1060} gorunur={kartB} renk={RENK.yesil} isaret="" baslik="" metin="“Baban gibi adam ol.”" />
 
 			<Sequence from={sn(16.0, fps)} layout="none">
 				<TdkKarti
@@ -155,33 +134,6 @@ const UstaGirisi: React.FC<{readonly bitis: number}> = ({bitis}) => {
 			<AbsoluteFill style={{scale: String(yakin)}}>
 				<Video src={staticFile('hazir/yazi_net.mp4')} muted trimBefore={30 * 8} playbackRate={1.6} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			</AbsoluteFill>
-			<div
-				style={{
-					position: 'absolute',
-					left: 0,
-					right: 0,
-					top: 300,
-					display: 'flex',
-					justifyContent: 'center',
-					opacity: giris(frame, 4, 10),
-				}}
-			>
-				<div
-					style={{
-						background: 'rgba(5,9,22,0.85)',
-						color: RENK.altin,
-						fontFamily: YAZI,
-						fontWeight: 800,
-						fontSize: 50,
-						letterSpacing: 4,
-						padding: '18px 36px',
-						borderRadius: 20,
-						border: `3px solid ${RENK.altin}`,
-					}}
-				>
-					AYNI CÜMLE, KÂĞITTA
-				</div>
-			</div>
 		</AbsoluteFill>
 	);
 };
@@ -199,42 +151,20 @@ const AnlamKarti: React.FC<{
 		<div
 			style={{
 				position: 'absolute',
-				left: 90,
+				left: 110,
 				right: 90,
 				top: y,
 				opacity: gorunur,
-				translate: `0 ${(1 - gorunur) * 30}px`,
-				background: 'rgba(5,9,22,0.7)',
-				border: `3px solid ${renk}`,
-				borderRadius: 30,
-				padding: '26px 36px',
-				display: 'flex',
-				gap: 28,
-				alignItems: 'center',
+				translate: `0 ${(1 - gorunur) * 20}px`,
+				borderLeft: `6px solid ${renk}`,
+				paddingLeft: 32,
+				color: RENK.yazi,
+				fontSize: 52,
+				fontWeight: 700,
+				lineHeight: 1.25,
 			}}
 		>
-			<div
-				style={{
-					width: 86,
-					height: 86,
-					borderRadius: 43,
-					background: renk,
-					color: 'white',
-					fontSize: 54,
-					fontWeight: 800,
-					display: 'flex',
-					alignItems: 'center',
-					justifyContent: 'center',
-					flexShrink: 0,
-				}}
-			>
-				{isaret}
-			</div>
-			<div>
-				<div style={{color: RENK.soluk, fontSize: 34, fontWeight: 600}}>{baslik}</div>
-				<div style={{color: RENK.yazi, fontSize: 50, fontWeight: 700, marginTop: 4}}>{metin}</div>
-			</div>
+			{metin}
 		</div>
 	);
 };
-
