@@ -8,7 +8,7 @@ export const SAHNE = {
 	ders: 26,
 	internet: 24,
 	baris: 18.5,
-	cumle: 7,
+	cumle: 7.5,
 	kapanis: 4,
 	kaynakca: 6.5,
 } as const;

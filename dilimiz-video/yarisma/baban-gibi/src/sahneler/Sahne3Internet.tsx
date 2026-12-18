@@ -59,8 +59,8 @@ export const Sahne3Internet: React.FC = () => {
 			<Altyazi
 				y={1640}
 				satirlar={[
-					{metin: 'Sosyal medyada her gün binlerce cümle yanlış virgülle paylaşılıyor.', bas: 0.8, bit: 4.8},
-					{metin: 'Virgül, cümlede kimin ne yaptığını belirler.', bas: 4.8, bit: 8.4},
+					{metin: 'Sosyal medyada her gün binlerce cümle yanlış virgülle paylaşılıyor.', bas: 0.8, bit: 4.8, ses: 'anlatim/7.wav'},
+					{metin: 'Virgül, cümlede kimin ne yaptığını belirler.', bas: 4.9, bit: 7.8, ses: 'anlatim/8.wav'},
 				]}
 			/>
 			{/* bir süre sonra sahnenin sonu yavaşça kararır */}

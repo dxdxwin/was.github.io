@@ -138,8 +138,8 @@ export const Sahne2Ders: React.FC = () => {
 			<Altyazi
 				satirlar={[
 					{metin: 'Anneannem babama hakaret etmedi. Sadece virgülü yanlış yere koydu.', bas: USTA + 0.8, bit: USTA + 4.8, ses: 'anlatim/4.wav'},
-					{metin: 'Virgülü iki kelime öteye taşıyınca cümle “Baban gibi adam ol.” oluyor.', bas: 12.6, bit: 16.4},
-					{metin: 'Kelimeler aynı, anlam tam tersi.', bas: 16.4, bit: 19.0},
+					{metin: 'Virgülü iki kelime öteye taşıyınca cümle “Baban gibi adam ol.” oluyor.', bas: 12.4, bit: 17.0, ses: 'anlatim/5.wav'},
+					{metin: 'Kelimeler aynı, anlam tam tersi.', bas: 17.1, bit: 20.3, ses: 'anlatim/6.wav'},
 				]}
 			/>
 		</AbsoluteFill>

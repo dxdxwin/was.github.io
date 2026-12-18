@@ -22,7 +22,7 @@ export const Sahne4Baris: React.FC = () => {
 			<Sequence durationInFrames={sn(NOT_BITIS, fps) + 10}>
 				<Not bitis={sn(NOT_BITIS, fps)} />
 			</Sequence>
-			<Altyazi y={1600} satirlar={[{metin: 'Ertesi sabah buzdolabında bu not vardı.', bas: 1.0, bit: 4.2}]} />
+			<Altyazi y={1600} satirlar={[{metin: 'Ertesi sabah buzdolabında bu not vardı.', bas: 1.0, bit: 4.2, ses: 'anlatim/9.wav'}]} />
 			<Efekt ad="kagit" zaman={1.6} ses={0.5} />
 		</AbsoluteFill>
 	);
