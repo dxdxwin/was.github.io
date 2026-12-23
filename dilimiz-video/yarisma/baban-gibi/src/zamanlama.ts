@@ -4,15 +4,13 @@ export const GECIS = 12; // sahneler arası yumuşak geçiş (kare)
 
 export const SAHNE = {
 	kanca: 3.4,
-	giris: 3.0,
 	grup: 29.9,
 	ders: 22,
 	internet: 19.5,
-	test: 16.5,
+	test: 18.5,
 	baris: 14.5,
-	cumle: 7.5,
-	kapanis: 4,
-	kaynakca: 6,
+	cumle: 9,
+	kaynakca: 8,
 } as const;
 
 export type SahneAdi = keyof typeof SAHNE;

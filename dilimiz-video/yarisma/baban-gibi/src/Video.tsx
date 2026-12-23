@@ -1,8 +1,7 @@
 import {Audio} from '@remotion/media';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
-import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {MUREKKEP} from './tema';
+import {AbsoluteFill, interpolate, staticFile} from 'remotion';
 import {Efekt} from './ortak/Efekt';
 import {Sahne0Kanca} from './sahneler/Sahne0Kanca';
 import {M, Sahne1Grup} from './sahneler/Sahne1Grup';
@@ -18,14 +17,12 @@ import {FPS, GECIS, SAHNE, SahneAdi, TOPLAM, baslangic, kare} from './zamanlama'
 export const BabanGibi: React.FC = () => {
 	const sahneler: {ad: SahneAdi; isim: string; icerik: React.ReactNode}[] = [
 		{ad: 'kanca', isim: 'Kanca', icerik: <Sahne0Kanca />},
-		{ad: 'giris', isim: 'Logo', icerik: <LogoGirisi />},
 		{ad: 'grup', isim: 'Aile grubu', icerik: <Sahne1Grup />},
 		{ad: 'ders', isim: 'Virgül dersi', icerik: <Sahne2Ders />},
 		{ad: 'internet', isim: 'İnternette her gün', icerik: <Sahne3Internet />},
 		{ad: 'test', isim: 'Mini test', icerik: <Sahne5Test />},
 		{ad: 'baris', isim: 'Barışma', icerik: <Sahne4Baris />},
 		{ad: 'cumle', isim: 'Ana cümle', icerik: <Sahne6Cumle />},
-		{ad: 'kapanis', isim: 'Kapanış', icerik: <Logo />},
 		{ad: 'kaynakca', isim: 'Kaynakça', icerik: <Sahne8Kaynakca />},
 	];
 	return (
@@ -40,27 +37,9 @@ export const BabanGibi: React.FC = () => {
 			</TransitionSeries>
 			{/* geçiş "vuş" sesleri */}
 			{sahneler.slice(1).map((s) =>
-				s.ad === 'kapanis' ? null : <Efekt key={`v${s.ad}`} ad="gecis" zaman={(baslangic(s.ad) - 4) / FPS} ses={0.35} />,
+				<Efekt key={`v${s.ad}`} ad="gecis" zaman={(baslangic(s.ad) - 4) / FPS} ses={0.35} />,
 			)}
 			<Muzik />
-		</AbsoluteFill>
-	);
-};
-
-// Logo: düz zemin üzerinde okul amblemi (giriş jingle'ı ile)
-const LogoGirisi: React.FC = () => (
-	<AbsoluteFill>
-		<Logo />
-		<Audio src={staticFile('sesler/jingle.wav')} volume={0.55} />
-	</AbsoluteFill>
-);
-
-const Logo: React.FC = () => {
-	const frame = useCurrentFrame();
-	const g = interpolate(frame, [0, 14], [0, 1], {extrapolateRight: 'clamp'});
-	return (
-		<AbsoluteFill style={{background: MUREKKEP, justifyContent: 'center', alignItems: 'center'}}>
-			<Img src={staticFile('logo.png')} style={{width: 380, height: 380, opacity: g, scale: String(0.96 + 0.04 * g)}} />
 		</AbsoluteFill>
 	);
 };
@@ -76,8 +55,7 @@ const ANLATIM: [SahneAdi, number, number][] = [
 	['internet', 0.8, 3.95],
 	['internet', 4.9, 2.7],
 	['test', 0.4, 2.15],
-	['test', 5.1, 2.05],
-	['test', 10.0, 4.2],
+	['test', 11.4, 4.2],
 	['baris', 1.0, 2.8],
 	['cumle', 0.3, 3.45],
 	['cumle', 4.0, 3.1],
@@ -100,7 +78,7 @@ const Muzik: React.FC = () => {
 	const esek = grup + Math.round(M.esek * FPS);
 	const geri = grup + Math.round((M.donma + 2.3) * FPS);
 	const baris = baslangic('baris');
-	const kapanis = baslangic('kapanis');
+	const kapanis = baslangic('kaynakca');
 	const ses1 = (f: number) => {
 		const sus = interpolate(f, [esek - 1, esek, geri, geri + 30], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 		const bit = interpolate(f, [baris - 15, baris + 10], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

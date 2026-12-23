@@ -10,13 +10,14 @@ import {TdkKarti} from './TdkKarti';
 const SAYAC = [1.6, 2.4, 3.2]; // 3, 2, 1
 const DUS = 4.0; // virgülün düştüğü an
 const YANLIS = 4.9;
-const DOGRU = 6.6;
-const TDK = 9.6;
+const DOGRU = 8.4;
+const TDK = 11.0;
 
 // Inter 800, 110 px ölçüleri
-const SATIR1 = 'Yemek yiyelim';
-const W1 = 788;
-const SOL = (1080 - W1) / 2;
+const SATIR1 = 'Anne';
+const SATIR2 = 'babam geldi.';
+const W1 = 290; // "Anne"
+const SOL = (1080 - 706) / 2; // en uzun satır "babam geldi." (706 px)
 const Y1 = 560;
 
 export const Sahne5Test: React.FC = () => {
@@ -33,7 +34,7 @@ export const Sahne5Test: React.FC = () => {
 			{/* Cümle */}
 			<div style={{position: 'absolute', left: 0, right: 0, top: Y1, opacity: cumle, scale: String(0.85 + 0.15 * cumle)}}>
 				<div style={{position: 'absolute', left: SOL, fontSize: 110, fontWeight: 800, color: RENK.yazi, whiteSpace: 'nowrap'}}>{SATIR1}</div>
-				<div style={{position: 'absolute', left: SOL, top: 140, fontSize: 110, fontWeight: 800, color: RENK.yazi}}>çocuklar.</div>
+				<div style={{position: 'absolute', left: SOL, top: 140, fontSize: 110, fontWeight: 800, color: RENK.yazi}}>{SATIR2}</div>
 				{/* Virgül yukarıdan düşer */}
 				<div
 					style={{
@@ -101,11 +102,11 @@ export const Sahne5Test: React.FC = () => {
 				);
 			})}
 
-			<Kart y={920} bas={YANLIS} renk={RENK.kirmizi} isaret="" ust="Virgül yoksa:" alt="Çocukları yiyoruz!" />
-			<Kart y={1130} bas={DOGRU} renk={RENK.yesil} isaret="" ust="Yemek yiyelim, çocuklar." alt="Çocuklara sesleniyoruz." />
+			<Kart y={920} bas={YANLIS} renk={RENK.kirmizi} isaret="" ust="Anne babam geldi." alt="Annemle babam ikisi de geldi." />
+			<Kart y={1130} bas={DOGRU} renk={RENK.yesil} isaret="" ust="Anne, babam geldi." alt="Anneme seslenip babamın geldiğini söylüyorum." />
 
 			<Sequence from={sn(TDK, fps)} layout="none">
-				<TdkKarti y={1350} kural="Hitap için kullanılan kelimelerden sonra virgül konur." ornek="Anneanne, virgül!" />
+				<TdkKarti y={1350} kural="Hitap için kullanılan kelimelerden sonra virgül konur." ornek="Anne, babam geldi." />
 			</Sequence>
 
 			{SAYAC.map((t) => (
@@ -121,8 +122,8 @@ export const Sahne5Test: React.FC = () => {
 				y={1660}
 				satirlar={[
 					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.4, bit: 3.9, ses: 'anlatim/12.wav'},
-					{metin: 'Virgül olmazsa çocukları yiyoruz!', bas: YANLIS + 0.2, bit: DOGRU + 2.6, ses: 'anlatim/13.wav'},
-					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 15.6, ses: 'anlatim/14.wav'},
+					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: DOGRU + 2.6},
+					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 17.6, ses: 'anlatim/14.wav'},
 				]}
 			/>
 		</AbsoluteFill>
