@@ -55,7 +55,7 @@ const ANLATIM: [SahneAdi, number, number][] = [
 	['internet', 0.8, 3.95],
 	['internet', 4.9, 2.7],
 	['test', 0.4, 2.15],
-	['test', 5.1, 4.7],
+	['test', 5.1, 3.15],
 	['test', 11.8, 4.2],
 	['baris', 1.0, 2.8],
 	['cumle', 0.3, 3.45],

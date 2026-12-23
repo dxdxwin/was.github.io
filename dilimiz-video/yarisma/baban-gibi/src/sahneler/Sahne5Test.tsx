@@ -10,7 +10,7 @@ import {TdkKarti} from './TdkKarti';
 const SAYAC = [1.6, 2.4, 3.2]; // 3, 2, 1
 const DUS = 4.0; // virgülün düştüğü an
 const YANLIS = 4.9;
-const DOGRU = 9.9;
+const DOGRU = 8.9;
 const TDK = 11.4;
 
 // Inter 800, 110 px ölçüleri
@@ -123,7 +123,7 @@ export const Sahne5Test: React.FC = () => {
 				y={1660}
 				satirlar={[
 					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.4, bit: 3.9, ses: 'anlatim/12.wav'},
-					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: YANLIS + 5.1, ses: 'anlatim/13.wav'},
+					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: YANLIS + 3.9, ses: 'anlatim/13.wav'},
 					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 17.9, ses: 'anlatim/14.wav'},
 				]}
 			/>
