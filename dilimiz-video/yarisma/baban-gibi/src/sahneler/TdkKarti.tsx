@@ -1,10 +1,9 @@
-import {useCurrentFrame} from 'remotion';
-import {giris} from '../sohbet/zaman';
+import {giris, useKare} from '../sohbet/zaman';
 import {KAGIT, MUREKKEP, YAZI} from '../tema';
 
 // TDK Yazım Kılavuzu'ndan kural kartı
 export const TdkKarti: React.FC<{readonly y: number; readonly kural: string; readonly ornek: string}> = ({y, kural, ornek}) => {
-	const frame = useCurrentFrame();
+	const frame = useKare();
 	const g = giris(frame, 0, 16);
 	return (
 		<div

@@ -1,8 +1,8 @@
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Sequence, interpolate} from 'remotion';
 import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
 import {Zemin} from '../sohbet/Zemin';
-import {sn, yay} from '../sohbet/zaman';
+import {TEMEL, sn, useKare, useOran, yay} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 import {TdkKarti} from './TdkKarti';
 
@@ -10,8 +10,8 @@ import {TdkKarti} from './TdkKarti';
 const SAYAC = [1.6, 2.4, 3.2]; // 3, 2, 1
 const DUS = 4.0; // virgülün düştüğü an
 const YANLIS = 4.9;
-const DOGRU = 8.4;
-const TDK = 11.0;
+const DOGRU = 9.9;
+const TDK = 11.4;
 
 // Inter 800, 110 px ölçüleri
 const SATIR1 = 'Anne';
@@ -21,8 +21,9 @@ const SOL = (1080 - 706) / 2; // en uzun satır "babam geldi." (706 px)
 const Y1 = 560;
 
 export const Sahne5Test: React.FC = () => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
+	const o = useOran();
 	const cumle = yay(frame, sn(0.3, fps), 16);
 	const d = sn(DUS, fps);
 	const dus = interpolate(frame, [d, d + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -105,7 +106,7 @@ export const Sahne5Test: React.FC = () => {
 			<Kart y={920} bas={YANLIS} renk={RENK.kirmizi} isaret="" ust="Anne babam geldi." alt="Annemle babam ikisi de geldi." />
 			<Kart y={1130} bas={DOGRU} renk={RENK.yesil} isaret="" ust="Anne, babam geldi." alt="Anneme seslenip babamın geldiğini söylüyorum." />
 
-			<Sequence from={sn(TDK, fps)} layout="none">
+			<Sequence from={Math.round(sn(TDK, fps) * o)} layout="none">
 				<TdkKarti y={1350} kural="Hitap için kullanılan kelimelerden sonra virgül konur." ornek="Anne, babam geldi." />
 			</Sequence>
 
@@ -122,8 +123,8 @@ export const Sahne5Test: React.FC = () => {
 				y={1660}
 				satirlar={[
 					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.4, bit: 3.9, ses: 'anlatim/12.wav'},
-					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: DOGRU + 2.6},
-					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 17.6, ses: 'anlatim/14.wav'},
+					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: YANLIS + 5.1, ses: 'anlatim/13.wav'},
+					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 17.9, ses: 'anlatim/14.wav'},
 				]}
 			/>
 		</AbsoluteFill>
@@ -138,8 +139,8 @@ const Kart: React.FC<{
 	readonly ust: string;
 	readonly alt: string;
 }> = ({y, bas, renk, isaret, ust, alt}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
 	const g = yay(frame, sn(bas, fps), 14);
 	if (g <= 0.001) return null;
 	return (

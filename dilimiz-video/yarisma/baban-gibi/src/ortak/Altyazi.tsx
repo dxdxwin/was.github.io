@@ -1,13 +1,15 @@
+import {TEMEL, useKare, useOran} from '../sohbet/zaman';
 import {Audio} from '@remotion/media';
-import {Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Sequence, interpolate, staticFile} from 'remotion';
 import {RENK, YAZI} from '../tema';
 
 type Satir = {readonly metin: string; readonly bas: number; readonly bit: number; readonly ses?: string};
 
 // Anlatıcı (Ahmet) altyazısı. Ses kaydı gelince her satıra `ses: 'anlatim/1.wav'` eklenir.
 export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?: number}> = ({satirlar, y = 1560}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
+	const o = useOran();
 	return (
 		<>
 			{satirlar.map((s) => {
@@ -50,7 +52,7 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 							</div>
 						) : null}
 						{s.ses ? (
-							<Sequence from={b} layout="none">
+							<Sequence from={Math.round(b * o)} layout="none">
 								<Audio src={staticFile(s.ses)} />
 							</Sequence>
 						) : null}

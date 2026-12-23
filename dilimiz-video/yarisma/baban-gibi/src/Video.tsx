@@ -37,7 +37,7 @@ export const BabanGibi: React.FC = () => {
 			</TransitionSeries>
 			{/* geçiş "vuş" sesleri */}
 			{sahneler.slice(1).map((s) =>
-				<Efekt key={`v${s.ad}`} ad="gecis" zaman={(baslangic(s.ad) - 4) / FPS} ses={0.35} />,
+				<Efekt key={`v${s.ad}`} ad="gecis" zaman={baslangic(s.ad) / FPS - 0.13} ses={0.35} />,
 			)}
 			<Muzik />
 		</AbsoluteFill>
@@ -55,18 +55,21 @@ const ANLATIM: [SahneAdi, number, number][] = [
 	['internet', 0.8, 3.95],
 	['internet', 4.9, 2.7],
 	['test', 0.4, 2.15],
-	['test', 11.4, 4.2],
+	['test', 5.1, 4.7],
+	['test', 11.8, 4.2],
 	['baris', 1.0, 2.8],
 	['cumle', 0.3, 3.45],
 	['cumle', 4.0, 3.1],
 ];
+
+const K = FPS / 30; // eski 30 kare/sn ofsetlerini ölçekler
 
 const kisma = (g: number) => {
 	let k = 1;
 	for (const [s, b, d] of ANLATIM) {
 		const a = baslangic(s) + b * FPS;
 		const e = a + d * FPS;
-		k = Math.min(k, interpolate(g, [a - 8, a, e, e + 10], [1, 0.38, 0.38, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+		k = Math.min(k, interpolate(g, [a - 8 * K, a, e, e + 10 * K], [1, 0.38, 0.38, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 	}
 	return k;
 };
@@ -80,22 +83,22 @@ const Muzik: React.FC = () => {
 	const baris = baslangic('baris');
 	const kapanis = baslangic('kaynakca');
 	const ses1 = (f: number) => {
-		const sus = interpolate(f, [esek - 1, esek, geri, geri + 30], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-		const bit = interpolate(f, [baris - 15, baris + 10], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-		const bas = interpolate(f, [0, 8], [0, 1], {extrapolateRight: 'clamp'});
+		const sus = interpolate(f, [esek - 1 * K, esek, geri, geri + 30 * K], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+		const bit = interpolate(f, [baris - 15 * K, baris + 10 * K], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+		const bas = interpolate(f, [0, 8 * K], [0, 1], {extrapolateRight: 'clamp'});
 		return 0.17 * sus * bit * bas * kisma(f);
 	};
 	const ses2 = (f: number) => {
-		const g = f + baris - 10;
-		const gir = interpolate(g, [baris - 10, baris + 20], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-		const kap = interpolate(g, [kapanis - 10, kapanis + 10], [1, 0.55], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-		const son = interpolate(g, [TOPLAM - 50, TOPLAM - 3], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+		const g = f + baris - 10 * K;
+		const gir = interpolate(g, [baris - 10 * K, baris + 20 * K], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+		const kap = interpolate(g, [kapanis - 10 * K, kapanis + 10 * K], [1, 0.55], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+		const son = interpolate(g, [TOPLAM - 50 * K, TOPLAM - 3 * K], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 		return 0.2 * gir * kap * son * kisma(g);
 	};
 	return (
 		<>
-			<Audio name="Müzik: Carefree" src={staticFile('muzik/carefree.mp3')} durationInFrames={baris + 15} volume={ses1} />
-			<Audio name="Müzik: Heartwarming" src={staticFile('muzik/heartwarming.mp3')} from={baris - 10} durationInFrames={TOPLAM - baris + 10} volume={ses2} />
+			<Audio name="Müzik: Carefree" src={staticFile('muzik/carefree.mp3')} durationInFrames={baris + 15 * K} volume={ses1} />
+			<Audio name="Müzik: Heartwarming" src={staticFile('muzik/heartwarming.mp3')} from={baris - 10 * K} durationInFrames={TOPLAM - baris + 10 * K} volume={ses2} />
 		</>
 	);
 };

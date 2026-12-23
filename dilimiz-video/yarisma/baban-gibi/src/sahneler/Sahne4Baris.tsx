@@ -1,9 +1,9 @@
 import {Img} from 'remotion';
-import {AbsoluteFill, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Sequence, interpolate, staticFile} from 'remotion';
 import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
 import {GercekKayit} from '../ortak/GercekKayit';
-import {giris, sn} from '../sohbet/zaman';
+import {TEMEL, giris, sn, useKare, useOran} from '../sohbet/zaman';
 import {ELYAZISI, KAGIT, KALEM, MUREKKEP, YAZI} from '../tema';
 
 const NOT_BITIS = 7.5; // notun ekranda kaldığı süre
@@ -11,15 +11,16 @@ const NOT_BITIS = 7.5; // notun ekranda kaldığı süre
 // SAHNE 4: Ertesi sabah. Buzdolabındaki not, sonra Babam gruba geri döner.
 // Anneannenin gerçek not fotoğrafı gelince: <Not fotograf="foto/not.jpg" />
 export const Sahne4Baris: React.FC = () => {
-	const {fps} = useVideoConfig();
+	const fps = TEMEL;
+	const o = useOran();
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
-			<Sequence from={sn(NOT_BITIS - 0.5, fps)}>
+			<Sequence from={Math.round(sn(NOT_BITIS - 0.5, fps) * o)}>
 				<GercekKayit src="hazir/baris_gercek.mp4" />
 				<Efekt ad="sistem" zaman={1.7} />
 				<Efekt ad="gelen" zaman={4.95} />
 			</Sequence>
-			<Sequence durationInFrames={sn(NOT_BITIS, fps) + 10}>
+			<Sequence durationInFrames={Math.round((sn(NOT_BITIS, fps) + 10) * o)}>
 				<Not bitis={sn(NOT_BITIS, fps)} />
 			</Sequence>
 			<Altyazi y={1600} satirlar={[{metin: 'Ertesi sabah buzdolabında bu not vardı.', bas: 1.0, bit: 4.2, ses: 'anlatim/9.wav'}]} />
@@ -29,8 +30,8 @@ export const Sahne4Baris: React.FC = () => {
 };
 
 const Not: React.FC<{readonly bitis: number; readonly fotograf?: string}> = ({bitis, fotograf}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
 	const kagit = giris(frame, sn(1.4, fps), 22);
 	const yakin = interpolate(frame, [sn(1.4, fps), bitis], [1.0, 1.12], {easing: Easing.inOut(Easing.quad), extrapolateRight: 'clamp'});
 	const sol = interpolate(frame, [bitis - 2, bitis + 10], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

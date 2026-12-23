@@ -1,8 +1,8 @@
 import {Audio} from '@remotion/media';
-import {AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, staticFile} from 'remotion';
 import {Efekt} from '../ortak/Efekt';
 import {Zemin} from '../sohbet/Zemin';
-import {yay} from '../sohbet/zaman';
+import {TEMEL, useKare, yay} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 
 // SAHNE 0: Kanca. Video ilk saniyede merak uyandıran cümleyle açılır (Ahmet'in sesi).
@@ -16,8 +16,8 @@ const KELIMELER: {metin: string; zaman: number; renk?: string}[] = [
 ];
 
 export const Sahne0Kanca: React.FC = () => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
 	const satirlar = [KELIMELER.slice(0, 2), KELIMELER.slice(2, 4), KELIMELER.slice(4)];
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>

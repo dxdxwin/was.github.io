@@ -1,6 +1,6 @@
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill} from 'remotion';
 import {Zemin} from '../sohbet/Zemin';
-import {giris} from '../sohbet/zaman';
+import {giris, useKare} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 
 const KAYNAKLAR = [
@@ -14,7 +14,7 @@ const KAYNAKLAR = [
 
 // SAHNE 8: Kaynakça ve hazırlayan
 export const Sahne8Kaynakca: React.FC = () => {
-	const frame = useCurrentFrame();
+	const frame = useKare();
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Zemin video={false} />

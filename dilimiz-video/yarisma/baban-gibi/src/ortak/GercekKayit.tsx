@@ -1,5 +1,6 @@
+import {TEMEL, useKare} from '../sohbet/zaman';
 import {Video} from '@remotion/media';
-import {AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, staticFile} from 'remotion';
 import {Zemin} from '../sohbet/Zemin';
 import {YAZI} from '../tema';
 
@@ -14,8 +15,8 @@ const UST = 0;
 type Yakin = {readonly bas: number; readonly bit: number; readonly x: number; readonly y: number; readonly olcek: number};
 
 export const GercekKayit: React.FC<{readonly src: string; readonly yakin?: Yakin; readonly vurgular?: readonly number[]; readonly sarsinti?: number}> = ({src, yakin, vurgular = [], sarsinti}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
 	// Kaydın içindeki bir noktaya (video pikseli) yaklaş
 	let s = 1;
 	let k = 0;

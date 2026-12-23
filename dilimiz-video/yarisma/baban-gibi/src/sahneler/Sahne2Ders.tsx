@@ -1,9 +1,9 @@
 import {Video} from '@remotion/media';
-import {AbsoluteFill, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Sequence, interpolate, staticFile} from 'remotion';
 import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
 import {Zemin} from '../sohbet/Zemin';
-import {giris, sn} from "../sohbet/zaman";
+import {TEMEL, giris, sn, useKare, useOran} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 import {TdkKarti} from './TdkKarti';
 
@@ -18,8 +18,9 @@ const SATIR = [560, 700, 840]; // satırların üst kenarı
 const GENISLIK = {s1: 723, s2: 496};
 
 export const Sahne2Ders: React.FC = () => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
+	const o = useOran();
 	const t0 = sn(TASI, fps);
 	const ilerle = interpolate(frame, [t0, t0 + sn(UCUS, fps)], [0, 1], {
 		extrapolateLeft: 'clamp',
@@ -99,7 +100,7 @@ export const Sahne2Ders: React.FC = () => {
 			<AnlamKarti y={1060} gorunur={kartA} renk={RENK.kirmizi} isaret="" baslik="" metin="“Baban eşek, sen onun gibi olma.”" />
 			<AnlamKarti y={1060} gorunur={kartB} renk={RENK.yesil} isaret="" baslik="" metin="“Baban gibi adam ol.”" />
 
-			<Sequence from={sn(16.0, fps)} layout="none">
+			<Sequence from={Math.round(sn(16.0, fps) * o)} layout="none">
 				<TdkKarti
 					y={1290}
 					kural="Sıralı cümleleri birbirinden ayırmak için virgül konur."
@@ -108,7 +109,7 @@ export const Sahne2Ders: React.FC = () => {
 			</Sequence>
 
 			{/* Ahmet'in el yazısı (başta) */}
-			<Sequence durationInFrames={sn(USTA, fps) + 8}>
+			<Sequence durationInFrames={Math.round((sn(USTA, fps) + 8) * o)}>
 				<UstaGirisi bitis={sn(USTA, fps)} />
 			</Sequence>
 
@@ -126,13 +127,14 @@ export const Sahne2Ders: React.FC = () => {
 };
 
 const UstaGirisi: React.FC<{readonly bitis: number}> = ({bitis}) => {
-	const frame = useCurrentFrame();
+	const frame = useKare();
+	const o = useOran();
 	const sol = interpolate(frame, [bitis - 2, bitis + 8], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	const yakin = interpolate(frame, [0, bitis + 8], [1.0, 1.08]);
 	return (
 		<AbsoluteFill style={{opacity: sol, background: '#000'}}>
 			<AbsoluteFill style={{scale: String(yakin)}}>
-				<Video src={staticFile('hazir/yazi_net.mp4')} muted trimBefore={30 * 8} playbackRate={1.6} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+				<Video src={staticFile('hazir/yazi_net.mp4')} muted trimBefore={Math.round(30 * 8 * o)} playbackRate={1.6} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			</AbsoluteFill>
 		</AbsoluteFill>
 	);

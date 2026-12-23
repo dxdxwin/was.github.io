@@ -1,7 +1,7 @@
-import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill} from 'remotion';
 import {Efekt} from '../ortak/Efekt';
 import {Zemin} from '../sohbet/Zemin';
-import {giris, sn, yay} from '../sohbet/zaman';
+import {TEMEL, giris, sn, useKare, yay} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 
 // SAHNE 6: Videonun ana cümlesi.
@@ -13,8 +13,8 @@ const SATIRLAR = [
 ];
 
 export const Sahne6Cumle: React.FC = () => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
 	const alt = giris(frame, sn(4.0, fps), 16);
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI, justifyContent: 'center', alignItems: 'center'}}>

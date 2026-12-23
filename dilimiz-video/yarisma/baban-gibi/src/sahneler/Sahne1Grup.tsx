@@ -1,8 +1,8 @@
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate} from 'remotion';
 import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
 import {GercekKayit} from '../ortak/GercekKayit';
-import {giris, sn, yay} from '../sohbet/zaman';
+import {TEMEL, giris, sn, useKare, yay} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 
 // SAHNE 1: Ahmet'in arkadaşlarıyla çektiği GERÇEK aile grubu ekran kaydı.
@@ -57,8 +57,8 @@ export const Sahne1Grup: React.FC = () => {
 
 // Babam "ok" yazınca üstte çıkan düzeltme etiketi: ok → tamam
 const OkEtiketi: React.FC<{readonly bas: number; readonly bit: number}> = ({bas, bit}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
 	const b = sn(bas, fps);
 	const e = sn(bit, fps);
 	if (frame < b || frame > e + 10) return null;

@@ -1,6 +1,6 @@
 // Videonun bütün sahne süreleri burada (saniye). Bir sahneyi uzatıp kısaltmak için sadece bu sayıları değiştir.
-export const FPS = 30;
-export const GECIS = 12; // sahneler arası yumuşak geçiş (kare)
+export const FPS = 60;
+export const GECIS = 24; // sahneler arası yumuşak geçiş (kare)
 
 export const SAHNE = {
 	kanca: 3.4,

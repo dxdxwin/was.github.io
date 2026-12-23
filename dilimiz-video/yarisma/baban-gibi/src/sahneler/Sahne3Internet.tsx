@@ -1,15 +1,16 @@
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Sequence, interpolate} from 'remotion';
 import {Altyazi} from '../ortak/Altyazi';
 import {Efekt} from '../ortak/Efekt';
 import {Zemin} from '../sohbet/Zemin';
-import {giris, sn, yay} from '../sohbet/zaman';
+import {TEMEL, giris, sn, useKare, useOran, yay} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 import {TdkKarti} from './TdkKarti';
 
 // SAHNE 3: İnternette her gün. İki yorum kartında virgül eklenince anlam değişir.
 export const Sahne3Internet: React.FC = () => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
+	const o = useOran();
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Zemin bas={50} />
@@ -33,7 +34,7 @@ export const Sahne3Internet: React.FC = () => {
 				anlamOnce="Biri, yaşlı adama baktı."
 				anlamSonra="Yaşlı kişi, adama baktı."
 			/>
-			<Sequence from={sn(13.4, fps)} layout="none">
+			<Sequence from={Math.round(sn(13.4, fps) * o)} layout="none">
 				<TdkKarti
 					y={1180}
 					kural="Anlam karışıklığına yol açabilecek durumlarda özneden sonra virgül konur."
@@ -68,8 +69,8 @@ const YorumKarti: React.FC<{
 	readonly anlamOnce: string;
 	readonly anlamSonra: string;
 }> = ({y, bas, virgulZamani, kullanici, ozne, devam, anlamOnce, anlamSonra}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
+	const frame = useKare();
+	const fps = TEMEL;
 	const b = sn(bas, fps);
 	if (frame < b) return null;
 	const g = yay(frame, b, 18);
