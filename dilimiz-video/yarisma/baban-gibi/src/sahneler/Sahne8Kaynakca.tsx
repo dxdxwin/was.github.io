@@ -9,7 +9,7 @@ const KAYNAKLAR = [
 	'MEB, Dilimizin Zenginlikleri Projesi “Sözlük Özgürlüktür” Uygulama Kılavuzu (2026)',
 	'Müzik: Kevin MacLeod (incompetech.com), “Carefree” ve “Heartwarming”, CC BY 4.0',
 	'Ses efektleri: Kenney (kenney.nl), CC0',
-	'Ekran kaydı, el yazısı görüntüleri ve seslendirme: özgün çekim',
+	'Ekran kaydı, el yazısı görüntüleri ve seslendirme: hazırlayanın kendi çekimi',
 ];
 
 // SAHNE 8: Kaynakça ve hazırlayan
@@ -18,7 +18,7 @@ export const Sahne8Kaynakca: React.FC = () => {
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Zemin video={false} />
-			<div style={{position: 'absolute', top: 560, left: 100, right: 100}}>
+			<div style={{position: 'absolute', top: 480, left: 100, right: 100}}>
 				<div style={{color: RENK.yazi, fontWeight: 700, fontSize: 50, opacity: giris(frame, 0, 12)}}>Kaynakça</div>
 				{KAYNAKLAR.map((k, i) => {
 					const g = giris(frame, 8 + i * 6, 14);
@@ -39,6 +39,10 @@ export const Sahne8Kaynakca: React.FC = () => {
 						</div>
 					);
 				})}
+				<div style={{marginTop: 90, opacity: giris(frame, 34, 14)}}>
+					<div style={{color: RENK.soluk, fontWeight: 600, fontSize: 38}}>Hazırlayan</div>
+					<div style={{color: RENK.yazi, fontSize: 46, fontWeight: 700, marginTop: 14}}>Ahmet Çınar Çardak</div>
+				</div>
 			</div>
 		</AbsoluteFill>
 	);
