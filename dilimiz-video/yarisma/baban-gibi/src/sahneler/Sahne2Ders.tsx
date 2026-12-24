@@ -102,7 +102,7 @@ export const Sahne2Ders: React.FC = () => {
 
 			<Sequence from={Math.round(sn(16.0, fps) * o)} layout="none">
 				<TdkKarti
-					y={1290}
+					y={1250}
 					kural="Sıralı cümleleri birbirinden ayırmak için virgül konur."
 					ornek="Oku da adam ol baban gibi, eşek olma."
 				/>
@@ -116,6 +116,7 @@ export const Sahne2Ders: React.FC = () => {
 			<Efekt ad="havalan" zaman={TASI} ses={0.45} />
 			<Efekt ad="tak" zaman={TASI + UCUS} ses={0.6} />
 			<Altyazi
+				y={1640}
 				satirlar={[
 					{metin: 'Anneannem babama hakaret etmedi. Sadece virgülü yanlış yere koydu.', bas: USTA + 0.8, bit: USTA + 4.8, ses: 'anlatim/4.wav'},
 					{metin: 'Virgülü iki kelime öteye taşıyınca cümle “Baban gibi adam ol.” oluyor.', bas: 9.9, bit: 14.6, ses: 'anlatim/5.wav'},

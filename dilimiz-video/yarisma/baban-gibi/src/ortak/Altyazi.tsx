@@ -1,6 +1,6 @@
 import {TEMEL, useKare, useOran} from '../sohbet/zaman';
 import {Audio} from '@remotion/media';
-import {Sequence, interpolate, staticFile} from 'remotion';
+import {Easing, Sequence, interpolate, staticFile} from 'remotion';
 import {RENK, YAZI} from '../tema';
 
 type Satir = {readonly metin: string; readonly bas: number; readonly bit: number; readonly ses?: string};
@@ -15,10 +15,12 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 			{satirlar.map((s) => {
 				const b = Math.round(s.bas * fps);
 				const e = Math.round(s.bit * fps);
-				const g = interpolate(frame, [b, b + 6, e - 6, e], [0, 1, 1, 0], {
+				const g = interpolate(frame, [b, b + 9, e - 7, e], [0, 1, 1, 0], {
 					extrapolateLeft: 'clamp',
 					extrapolateRight: 'clamp',
+					easing: Easing.bezier(0.33, 0, 0.2, 1),
 				});
+				const yukari = frame < b + 9 ? (1 - g) * 14 : 0;
 				return (
 					<div key={s.bas}>
 						{g > 0 ? (
@@ -31,6 +33,7 @@ export const Altyazi: React.FC<{readonly satirlar: readonly Satir[]; readonly y?
 									display: 'flex',
 									justifyContent: 'center',
 									opacity: g,
+									translate: `0 ${yukari}px`,
 																	}}
 							>
 								<div

@@ -1,7 +1,7 @@
 import {Audio} from '@remotion/media';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
-import {fade} from '@remotion/transitions/fade';
-import {AbsoluteFill, interpolate, staticFile} from 'remotion';
+import {AbsoluteFill, Easing, interpolate, staticFile} from 'remotion';
+import {yumusak} from './ortak/YumusakGecis';
 import {Efekt} from './ortak/Efekt';
 import {Sahne0Kanca} from './sahneler/Sahne0Kanca';
 import {M, Sahne1Grup} from './sahneler/Sahne1Grup';
@@ -29,7 +29,7 @@ export const BabanGibi: React.FC = () => {
 		<AbsoluteFill style={{background: '#000'}}>
 			<TransitionSeries>
 				{sahneler.flatMap((s, i) => [
-					...(i > 0 ? [<TransitionSeries.Transition key={`g${i}`} presentation={fade()} timing={linearTiming({durationInFrames: GECIS})} />] : []),
+					...(i > 0 ? [<TransitionSeries.Transition key={`g${i}`} presentation={yumusak()} timing={linearTiming({durationInFrames: GECIS, easing: Easing.bezier(0.65, 0, 0.35, 1)})} />] : []),
 					<TransitionSeries.Sequence key={s.ad} name={s.isim} durationInFrames={kare(SAHNE[s.ad])}>
 						{s.icerik}
 					</TransitionSeries.Sequence>,
