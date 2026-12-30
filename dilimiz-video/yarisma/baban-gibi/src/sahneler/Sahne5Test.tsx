@@ -8,7 +8,7 @@ import {TdkKarti} from './TdkKarti';
 
 // SAHNE 5: Mini test. İzleyiciye sorulur, 3-2-1 sayılır, virgül yerine düşer.
 const SAYAC = [1.6, 2.4, 3.2]; // 3, 2, 1
-const DUS = 4.0; // virgülün düştüğü an
+const DUS = 8.75; // virgül, yanlış hâl anlatıldıktan sonra düşer
 const YANLIS = 4.9;
 const DOGRU = 9.2;
 const TDK = 11.4;
@@ -116,7 +116,7 @@ export const Sahne5Test: React.FC = () => {
 			<Efekt ad="havalan" zaman={DUS - 0.15} ses={0.35} />
 			<Efekt ad="tak" zaman={DUS + 0.33} ses={0.7} />
 			<Efekt ad="cizme" zaman={YANLIS} ses={0.4} />
-			<Efekt ad="dogru" zaman={DOGRU} ses={0.5} />
+			<Efekt ad="dogru" zaman={DOGRU + 0.1} ses={0.35} />
 			<Efekt ad="gecis" zaman={TDK} ses={0.4} />
 
 			<Altyazi

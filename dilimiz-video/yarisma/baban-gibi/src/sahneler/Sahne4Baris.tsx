@@ -17,14 +17,13 @@ export const Sahne4Baris: React.FC = () => {
 		<AbsoluteFill style={{fontFamily: YAZI}}>
 			<Sequence from={Math.round(sn(NOT_BITIS - 0.5, fps) * o)}>
 				<GercekKayit src="hazir/baris_gercek.mp4" />
-				<Efekt ad="sistem" zaman={1.7} />
-				<Efekt ad="gelen" zaman={4.95} />
+				<Efekt ad="gelen" zaman={4.95} ses={0.35} />
 			</Sequence>
 			<Sequence durationInFrames={Math.round((sn(NOT_BITIS, fps) + 10) * o)}>
 				<Not bitis={sn(NOT_BITIS, fps)} />
 			</Sequence>
 			<Altyazi y={1600} satirlar={[{metin: 'Ertesi sabah buzdolabında bu not vardı.', bas: 1.0, bit: 4.2, ses: 'anlatim/9.wav'}]} />
-			<Efekt ad="kagit" zaman={1.6} ses={0.5} />
+			<Efekt ad="kagit" zaman={0.15} ses={0.3} />
 		</AbsoluteFill>
 	);
 };

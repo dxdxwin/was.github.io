@@ -59,9 +59,6 @@ export const Sahne6Cumle: React.FC = () => {
 			>
 				Göndermeden önce bir kez daha oku.
 			</div>
-			{SATIRLAR.map((s, i) => (
-				<Efekt key={s.metin} ad="tak" zaman={0.4 + i * 0.75} ses={0.25} />
-			))}
 		<Efekt ad="../anlatim/10" zaman={0.3} ses={1} />
 			<Efekt ad="../anlatim/11" zaman={4.0} ses={1} />
 		</AbsoluteFill>
