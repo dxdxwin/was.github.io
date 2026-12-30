@@ -35,8 +35,8 @@ export const BabanGibi: React.FC = () => {
 					</TransitionSeries.Sequence>,
 				])}
 			</TransitionSeries>
-			{/* geçiş "vuş" sesleri */}
-			{sahneler.slice(1).map((s) =>
+			{/* geçiş "vuş" sesleri; barıştan sonra yalnızca ses ve piyano */}
+			{sahneler.slice(1).filter((s) => !['baris', 'cumle', 'kaynakca'].includes(s.ad)).map((s) =>
 				<Efekt key={`v${s.ad}`} ad="gecis" zaman={baslangic(s.ad) / FPS - 0.13} ses={0.35} />,
 			)}
 			<Muzik />
