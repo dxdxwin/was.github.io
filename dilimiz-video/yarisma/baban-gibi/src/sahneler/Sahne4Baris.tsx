@@ -1,7 +1,6 @@
 import {Img} from 'remotion';
 import {AbsoluteFill, Easing, Sequence, interpolate, staticFile} from 'remotion';
 import {Altyazi} from '../ortak/Altyazi';
-import {Efekt} from '../ortak/Efekt';
 import {GercekKayit} from '../ortak/GercekKayit';
 import {TEMEL, giris, sn, useKare, useOran} from '../sohbet/zaman';
 import {ELYAZISI, KAGIT, KALEM, MUREKKEP, YAZI} from '../tema';
@@ -22,7 +21,6 @@ export const Sahne4Baris: React.FC = () => {
 				<Not bitis={sn(NOT_BITIS, fps)} />
 			</Sequence>
 			<Altyazi y={1600} satirlar={[{metin: 'Ertesi sabah buzdolabında bu not vardı.', bas: 1.0, bit: 4.2, ses: 'anlatim/9.wav'}]} />
-			<Efekt ad="kagit" zaman={0.15} ses={0.3} />
 		</AbsoluteFill>
 	);
 };
