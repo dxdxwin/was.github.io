@@ -55,11 +55,11 @@ const ANLATIM: [SahneAdi, number, number][] = [
 	['internet', 0.8, 3.95],
 	['internet', 4.9, 2.7],
 	['test', 0.4, 2.15],
-	['test', 5.1, 3.75],
-	['test', 11.8, 4.2],
-	['baris', 1.0, 2.8],
-	['cumle', 0.3, 3.45],
-	['cumle', 4.0, 3.1],
+	['test', 5.1, 3.35],
+	['test', 11.8, 5.0],
+	['baris', 1.0, 2.6],
+	['cumle', 0.3, 3.35],
+	['cumle', 4.0, 2.5],
 ];
 
 const K = FPS / 30; // eski 30 kare/sn ofsetlerini ölçekler
