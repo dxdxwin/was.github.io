@@ -31,7 +31,7 @@ Son güncelleme: 2 Ocak 2027. Son teslim edilen dosya: `baban_gibi_final.mp4`.
 ## 2. Bozulmaması gereken kurallar
 
 ### Şartname
-- **Süre:** En az **120**, en fazla 300 saniye. Şu an **126,9 sn**. Kısaltacak bir değişiklik yaparsan 120'nin altına düşmediğini mutlaka kontrol et.
+- **Süre:** En az **120**, en fazla 300 saniye. Şu an yaklaşık **127,3 sn**. Kısaltacak bir değişiklik yaparsan 120'nin altına düşmediğini mutlaka kontrol et.
 - **Format:** Dikey 9:16, **1080×1920**.
 - **Türkçe:** Yazım ve noktalama kusursuz olmalı. TDK ile doğrulanmalı.
 - **Yapay zekâ:** Sadece yardımcı araç olabilir. "Tamamen yapay zekâ" ile yapılan eserler elenir. Videodaki ekran kaydı, el yazısı ve sesin hepsi öğrencinin kendi çekimi. Yapay zekâ ile görüntü ya da ses üretme.
@@ -96,7 +96,7 @@ Süreler `src/zamanlama.ts` dosyasında. Her sahne geçişi 0,55 sn sürer. Vide
 | 0:03 | grup (29,9) | Gerçek WhatsApp ekran kaydı | **1**: Bu, bizim aile grubu. Genelde sessizdir. Ta ki karne gününe kadar. · **2**: Anneannem yazım konusunda ailenin en titiz insanıdır. Ama o gün… |
 | 0:32 | ders (23,6) | El yazısı, iki cümle karşılaştırması, virgül uçuyor, TDK kartı | **4**: Anneannem babama hakaret etmedi. Sadece virgülü yanlış yere koydu. · **5**: Virgülü iki kelime öteye taşıyınca anlam değişiyor: "Baban gibi adam ol." · **6**: Kelimeler aynı, anlam tam tersi. · **A**: TDK'ye göre sıralı cümleleri ayırmak için virgül kullanılır. |
 | 0:55 | internet (22,8) | Komşu ve Yaşlı örnek kartları, TDK kartı | **7**: Sosyal medyada her gün binlerce cümle yanlış virgülle paylaşılıyor. · **B**: Virgül yoksa biri komşunun kızına seslenmiş. Virgül gelince seslenen komşu oluyor. · **8**: Virgül, cümlede kimin ne yaptığını belirler. · **C**: "Yaşlı, adama baktı." Burada da bakan kişi yaşlı. |
-| 1:18 | test (19,2) | "Anne babam geldi." Soru, 3-2-1, yanlış kart, virgül düşer, doğru kart, TDK kartı | **12**: Sence bu cümlede virgül nereye gelmeli? · **13**: Virgül olmazsa annem de babam da gelmiş oluyor. · **D**: Virgülle ise anneme sesleniyorum. · **14**: Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi. |
+| 1:18 | test (19,6) | "Anne babam geldi." Soru, 3-2-1, yanlış kart, virgül düşer, doğru kart, TDK kartı | **12**: Sence bu cümlede virgül nereye gelmeli? · **13**: Virgül olmazsa annem de babam da gelmiş oluyor. · **D**: Virgülle ise anneme sesleniyorum. · **14**: Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi. |
 | 1:36 | baris (14,5) | Buzdolabı notu (el yazısı), sonra Babam gruba döner (gerçek kayıt) | **9**: Ertesi sabah buzdolabında bu not vardı. |
 | 1:50 | cumle (9) | Final cümlesi satır satır | **10**: Bir virgül bir aileyi küstürür de barıştırır da. · **11**: Göndermeden önce bir kez daha oku. |
 | 1:59 | kaynakca (8) | Kaynakça + Hazırlayan + Seslendiren | yok |
@@ -106,8 +106,8 @@ Sahnelerin sırası şöyle: kanca → grup → ders → internet → **test →
 **Zamanlama kuralı:** Altyazıların `bas` ve `bit` değerleri ile `Video.tsx` içindeki `ANLATIM` listesi (müziğin kısıldığı aralıklar) **birlikte** güncellenmeli. Bir sesin süresi değişirse ikisine de bak, yoksa sesler üst üste biner ya da müzik yanlış yerde kısılır.
 
 **Ekranla senkron:**
-- **İnternet sahnesi:** Virgülün düştüğü an (`virgulZamani`) seslendirmeyle eşleşiyor. B'deki "virgül gelince" sözü 9,1 sn'de, C'deki "Yaşlı," sözü 15,48 sn'de.
-- **Test sahnesi:** Virgül (`DUS = 8.75`), "virgül olmazsa…" anlatımı **bittikten sonra** düşer.
+- **İnternet sahnesi:** Virgülün düştüğü an (`virgulZamani`) seslendirmeyle eşleşiyor. B'deki "virgül gelince" sözü 9,1 sn'de, C'deki "Yaşlı," durağı 15,7 sn'de.
+- **Test sahnesi:** Virgül (`DUS = 9.5`), "virgül olmazsa…" anlatımı **bittikten sonra** düşer.
 
 ---
 
@@ -123,6 +123,8 @@ Sahnelerin sırası şöyle: kanca → grup → ders → internet → **test →
 | 3 | 2 | | 12 | 9 |
 | 4–8 | 4–8 (aynı) | | 13 | 10 |
 | 9 | 13 | | 14 | 11 |
+
+**Uyarı:** Öğrencinin son 14'lü gönderisinde 9 ve 10 yer değiştirmişti. "Virgül olmazsa…" kaydı o gönderide `10.m4a` adıyla gelmişti. Artık `ham_ses/9.m4a` doğru kayıt ("Virgül olmazsa…"). `ham_ses/10.m4a` yeniden okunan "Sence…". `ham_ses/10_eski_sence.m4a` ise kullanılmayan eski bir "Sence…" kaydı. Bir kaydın içeriğinden şüphelenirsen, MFCC ve DTW ile bilinen bir kayıtla karşılaştırarak kontrol et.
 | A, B, C, D | A, B, C, D | | | |
 
 Eşleme `araclar/ses_isle.py` içindeki `HARITA` sözlüğünde tanımlı.
@@ -143,8 +145,8 @@ cp /tmp/cikti/*.wav public/anlatim/
 3. Uzun durakları dosyaya özel bir üst sınıra kadar kısaltıyor:
    - B: 0,3 sn
    - 3'teki "Ama o gün…" durağı ve 5'teki dramatik durak bilerek korunuyor.
-4. C'de "Yaşlı"dan sonra 0,22 sn'lik bir virgül durağı ekliyor. Ham kayıtta 1,25 sn'ye yerleşiyor.
-   - Kelimenin bittiği yer ses dalgasına bakılarak bulundu. Öğrenci henüz kulakla onaylamadı.
+4. C'de "Yaşlı"dan sonra 0,22 sn'lik bir virgül durağı ekliyor. Ham kayıtta 1,46 sn'ye yerleşiyor.
+   - İlk denemede 1,25 sn kullanılmıştı. Durak "ş"nin ortasına düştü ve "Yaş… şlı" gibi duyuldu (ChatGPT fark etti), bu yüzden 1,46 sn'ye alındı.
 5. ffmpeg zinciri:
    - hafif gürültü azaltma (`afftdn nr=6`)
    - S ve Ş yumuşatma (`deesser`)
@@ -228,9 +230,9 @@ cd .. && ffmpeg -y -i baban-gibi/out/baban_gibi.mp4 -c:v copy \
 1. **Öğrenci finali kulaklıkla dinlemedi.** Özellikle iki yeri dinlesin:
    - C'deki "Yaşlı, adama baktı." durağı, yaklaşık 1:12
    - Ton eşitlemesinin doğal olup olmadığı
-2. **TDK kural metinleri doğrulanmadı.** `yazimkilavuzu.tdk.gov.tr` bu ortamdan açılmadı. Kartlardaki kural cümleleri TDK Yazım Kılavuzu'nun "Virgül" maddesinden kontrol edilmeli:
+2. **TDK kural metinleri** (doğru adres: yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html). Devralan yapay zekâ 2026 kılavuzuyla karşılaştırdı: sıralı cümleler 2. madde, hitap 11. madde ile uyuşuyor. İnternet kartının metni 10. maddeye göre "Anlam karışıklığını önlemek için virgül kullanılır." olarak değiştirildi. Kaynakçadaki adres de `yazim.tdk.gov.tr` olarak düzeltildi. Kartlardaki metinler:
    - "Sıralı cümleleri birbirinden ayırmak için virgül konur."
-   - "Anlam karışıklığına yol açabilecek durumlarda özneden sonra virgül konur."
+   - "Anlam karışıklığını önlemek için virgül kullanılır."
    - "Hitap için kullanılan kelimelerden sonra virgül konur."
 3. **Buzdolabı notu şu an dijital el yazısı.** Anneannenin gerçek not fotoğrafı gelirse `Sahne4Baris.tsx` içinde `<Not fotograf="foto/not.jpg" />` kullanılabilir.
 4. **Veli izin formları** (EK-3/4/5) doldurulup imzalanmalı.

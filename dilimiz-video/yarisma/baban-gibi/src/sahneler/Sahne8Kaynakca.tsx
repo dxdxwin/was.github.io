@@ -4,7 +4,7 @@ import {giris, useKare} from '../sohbet/zaman';
 import {RENK, YAZI} from '../tema';
 
 const KAYNAKLAR = [
-	'Türk Dil Kurumu, Yazım Kılavuzu: Virgül (yazimkilavuzu.tdk.gov.tr)',
+	'Türk Dil Kurumu, Yazım Kılavuzu: Virgül (yazim.tdk.gov.tr)',
 	'Türk Dil Kurumu, Güncel Türkçe Sözlük (sozluk.gov.tr)',
 	'MEB, Dilimizin Zenginlikleri Projesi “Sözlük Özgürlüktür” Uygulama Kılavuzu (2026)',
 	'Müzik: Kevin MacLeod (incompetech.com), “Carefree” ve “Heartwarming”, CC BY 4.0',

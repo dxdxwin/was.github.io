@@ -7,7 +7,7 @@ export const SAHNE = {
 	grup: 29.9,
 	ders: 23.6,
 	internet: 22.8,
-	test: 19.2,
+	test: 19.6,
 	baris: 14.5,
 	cumle: 9,
 	kaynakca: 8,

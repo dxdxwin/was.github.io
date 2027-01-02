@@ -8,10 +8,10 @@ import {TdkKarti} from './TdkKarti';
 
 // SAHNE 5: Mini test. İzleyiciye sorulur, 3-2-1 sayılır, virgül yerine düşer.
 const SAYAC = [3.2, 3.85, 4.5]; // 3, 2, 1
-const DUS = 8.75; // virgül, yanlış hâl anlatıldıktan sonra düşer
+const DUS = 9.5; // virgül, yanlış hâl anlatıldıktan sonra düşer
 const YANLIS = 5.3;
-const DOGRU = 9.2;
-const TDK = 12.3;
+const DOGRU = 9.9;
+const TDK = 13.0;
 
 // Inter 800, 110 px ölçüleri
 const SATIR1 = 'Anne';
@@ -123,9 +123,9 @@ export const Sahne5Test: React.FC = () => {
 				y={1660}
 				satirlar={[
 					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.3, bit: 3.3, ses: 'anlatim/12.wav'},
-					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: YANLIS + 3.2, ses: 'anlatim/13.wav'},
+					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: YANLIS + 4.1, ses: 'anlatim/13.wav'},
 					{metin: 'Virgülle ise anneme sesleniyorum.', bas: DOGRU + 0.2, bit: DOGRU + 3.0, ses: 'anlatim/D.wav'},
-					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.3, bit: 18.2, ses: 'anlatim/14.wav'},
+					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.3, bit: 18.7, ses: 'anlatim/14.wav'},
 				]}
 			/>
 		</AbsoluteFill>

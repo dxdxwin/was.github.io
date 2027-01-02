@@ -27,7 +27,7 @@ export const Sahne3Internet: React.FC = () => {
 			<YorumKarti
 				y={780}
 				bas={14.0}
-				virgulZamani={15.48}
+				virgulZamani={15.7}
 				kullanici="gunluk.notlar"
 				ozne="Yaşlı"
 				devam=" adama baktı."
@@ -37,7 +37,7 @@ export const Sahne3Internet: React.FC = () => {
 			<Sequence from={Math.round(sn(19.0, fps) * o)} layout="none">
 				<TdkKarti
 					y={1180}
-					kural="Anlam karışıklığına yol açabilecek durumlarda özneden sonra virgül konur."
+					kural="Anlam karışıklığını önlemek için virgül kullanılır."
 					ornek="Komşu, kızına seslendi."
 				/>
 			</Sequence>
@@ -121,7 +121,7 @@ const YorumKarti: React.FC<{
 				</div>
 			</div>
 			<Efekt ad="gelen" zaman={bas} ses={0.4} />
-			<Efekt ad="tak" zaman={virgulZamani} ses={0.55} />
+			<Efekt ad="tak" zaman={virgulZamani} ses={0.4} />
 		</div>
 	);
 };
