@@ -9,7 +9,7 @@ import {TdkKarti} from './TdkKarti';
 
 // SAHNE 2: Virgül dersi. Ahmet'in el yazısı çekimiyle açılır, ardından virgül iki kelime öteye taşınır.
 const USTA = 2.3; // açılıştaki el yazısı çekiminin süresi
-const TASI = 8.4; // virgülün havalandığı an
+const TASI = 7.7; // virgülün havalandığı an
 const UCUS = 1.4; // uçuş süresi
 
 // Satır yerleşimi (Inter 800, 96 px). Genişlikler yazı tipinden ölçüldü.
@@ -100,7 +100,7 @@ export const Sahne2Ders: React.FC = () => {
 			<AnlamKarti y={1060} gorunur={kartA} renk={RENK.kirmizi} isaret="" baslik="" metin="“Baban eşek, sen onun gibi olma.”" />
 			<AnlamKarti y={1060} gorunur={kartB} renk={RENK.yesil} isaret="" baslik="" metin="“Baban gibi adam ol.”" />
 
-			<Sequence from={Math.round(sn(16.0, fps) * o)} layout="none">
+			<Sequence from={Math.round(sn(17.8, fps) * o)} layout="none">
 				<TdkKarti
 					y={1250}
 					kural="Sıralı cümleleri birbirinden ayırmak için virgül konur."
@@ -119,8 +119,9 @@ export const Sahne2Ders: React.FC = () => {
 				y={1640}
 				satirlar={[
 					{metin: 'Anneannem babama hakaret etmedi. Sadece virgülü yanlış yere koydu.', bas: USTA + 0.8, bit: USTA + 4.8, ses: 'anlatim/4.wav'},
-					{metin: 'Virgülü iki kelime öteye taşıyınca cümle “Baban gibi adam ol.” oluyor.', bas: 9.9, bit: 14.6, ses: 'anlatim/5.wav'},
+					{metin: 'Virgülü iki kelime öteye taşıyınca anlam değişiyor: “Baban gibi adam ol.”', bas: 9.3, bit: 14.6, ses: 'anlatim/5.wav'},
 					{metin: 'Kelimeler aynı, anlam tam tersi.', bas: 14.7, bit: 17.9, ses: 'anlatim/6.wav'},
+					{metin: 'TDK’ye göre sıralı cümleleri ayırmak için virgül kullanılır.', bas: 18.0, bit: 22.8, ses: 'anlatim/A.wav'},
 				]}
 			/>
 		</AbsoluteFill>

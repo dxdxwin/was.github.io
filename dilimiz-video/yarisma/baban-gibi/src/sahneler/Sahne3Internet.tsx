@@ -17,7 +17,7 @@ export const Sahne3Internet: React.FC = () => {
 			<YorumKarti
 				y={420}
 				bas={1.0}
-				virgulZamani={4.6}
+				virgulZamani={9.1}
 				kullanici="okur_34"
 				ozne="Komşu"
 				devam=" kızına seslendi."
@@ -26,15 +26,15 @@ export const Sahne3Internet: React.FC = () => {
 			/>
 			<YorumKarti
 				y={780}
-				bas={7.4}
-				virgulZamani={10.6}
+				bas={14.0}
+				virgulZamani={15.48}
 				kullanici="gunluk.notlar"
 				ozne="Yaşlı"
 				devam=" adama baktı."
 				anlamOnce="Biri, yaşlı adama baktı."
 				anlamSonra="Yaşlı kişi, adama baktı."
 			/>
-			<Sequence from={Math.round(sn(13.4, fps) * o)} layout="none">
+			<Sequence from={Math.round(sn(19.0, fps) * o)} layout="none">
 				<TdkKarti
 					y={1180}
 					kural="Anlam karışıklığına yol açabilecek durumlarda özneden sonra virgül konur."
@@ -44,15 +44,17 @@ export const Sahne3Internet: React.FC = () => {
 			<Altyazi
 				y={1640}
 				satirlar={[
-					{metin: 'Sosyal medyada her gün binlerce cümle yanlış virgülle paylaşılıyor.', bas: 0.8, bit: 4.8, ses: 'anlatim/7.wav'},
-					{metin: 'Virgül, cümlede kimin ne yaptığını belirler.', bas: 4.9, bit: 7.8, ses: 'anlatim/8.wav'},
+					{metin: 'Sosyal medyada her gün binlerce cümle yanlış virgülle paylaşılıyor.', bas: 0.5, bit: 5.5, ses: 'anlatim/7.wav'},
+					{metin: 'Virgül yoksa biri komşunun kızına seslenmiş. Virgül gelince seslenen komşu oluyor.', bas: 5.7, bit: 11.85, ses: 'anlatim/B.wav'},
+					{metin: 'Virgül, cümlede kimin ne yaptığını belirler.', bas: 12.0, bit: 15.0, ses: 'anlatim/8.wav'},
+					{metin: '“Yaşlı, adama baktı.” Burada da bakan kişi yaşlı.', bas: 15.1, bit: 18.95, ses: 'anlatim/C.wav'},
 				]}
 			/>
 			{/* bir süre sonra sahnenin sonu yavaşça kararır */}
 			<AbsoluteFill
 				style={{
 					background: '#000',
-					opacity: interpolate(frame, [sn(18.2, fps), sn(19, fps)], [0, 0.3], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+					opacity: interpolate(frame, [sn(22.0, fps), sn(22.8, fps)], [0, 0.3], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
 				}}
 			/>
 		</AbsoluteFill>

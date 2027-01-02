@@ -7,11 +7,11 @@ import {RENK, YAZI} from '../tema';
 import {TdkKarti} from './TdkKarti';
 
 // SAHNE 5: Mini test. İzleyiciye sorulur, 3-2-1 sayılır, virgül yerine düşer.
-const SAYAC = [1.6, 2.4, 3.2]; // 3, 2, 1
+const SAYAC = [3.2, 3.85, 4.5]; // 3, 2, 1
 const DUS = 8.75; // virgül, yanlış hâl anlatıldıktan sonra düşer
-const YANLIS = 4.9;
+const YANLIS = 5.3;
 const DOGRU = 9.2;
-const TDK = 11.4;
+const TDK = 12.3;
 
 // Inter 800, 110 px ölçüleri
 const SATIR1 = 'Anne';
@@ -71,7 +71,7 @@ export const Sahne5Test: React.FC = () => {
 			{/* 3-2-1 sayaç */}
 			{SAYAC.map((t, i) => {
 				const b = sn(t, fps);
-				if (frame < b || frame >= b + sn(0.8, fps)) return null;
+				if (frame < b || frame >= b + sn(0.65, fps)) return null;
 				const g = yay(frame, b, 10);
 				return (
 					<div
@@ -122,9 +122,10 @@ export const Sahne5Test: React.FC = () => {
 			<Altyazi
 				y={1660}
 				satirlar={[
-					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.4, bit: 3.9, ses: 'anlatim/12.wav'},
-					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: YANLIS + 4.2, ses: 'anlatim/13.wav'},
-					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.4, bit: 17.9, ses: 'anlatim/14.wav'},
+					{metin: 'Sence bu cümlede virgül nereye gelmeli?', bas: 0.3, bit: 3.3, ses: 'anlatim/12.wav'},
+					{metin: 'Virgül olmazsa annem de babam da gelmiş oluyor.', bas: YANLIS + 0.2, bit: YANLIS + 3.2, ses: 'anlatim/13.wav'},
+					{metin: 'Virgülle ise anneme sesleniyorum.', bas: DOGRU + 0.2, bit: DOGRU + 3.0, ses: 'anlatim/D.wav'},
+					{metin: 'Seslendiğimiz kişiden sonra virgül konur. Tıpkı benim mesajımdaki gibi.', bas: TDK + 0.3, bit: 18.2, ses: 'anlatim/14.wav'},
 				]}
 			/>
 		</AbsoluteFill>
@@ -142,6 +143,7 @@ const Kart: React.FC<{
 	const frame = useKare();
 	const fps = TEMEL;
 	const g = yay(frame, sn(bas, fps), 14);
+	const solgun = interpolate(frame, [sn(TDK, fps), sn(TDK, fps) + 12], [1, 0.4], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	if (g <= 0.001) return null;
 	return (
 		<div
@@ -150,7 +152,7 @@ const Kart: React.FC<{
 				left: 110,
 				right: 90,
 				top: y,
-				opacity: Math.min(1, g * 1.5),
+				opacity: Math.min(1, g * 1.5) * solgun,
 				translate: `0 ${(1 - Math.min(1, g)) * 20}px`,
 				borderLeft: `6px solid ${renk}`,
 				paddingLeft: 32,

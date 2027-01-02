@@ -46,20 +46,24 @@ export const BabanGibi: React.FC = () => {
 
 // Anlatım (Ahmet'in sesi) olan aralıklar: [sahne, başlangıç sn, süre sn] — müzik bu sırada kısılır
 const ANLATIM: [SahneAdi, number, number][] = [
-	['kanca', 0, 3.0],
-	['grup', 0.2, 5.1],
-	['grup', 7.5, 4.3],
-	['ders', 3.1, 3.75],
-	['ders', 9.9, 4.65],
-	['ders', 14.7, 3.05],
-	['internet', 0.8, 3.95],
-	['internet', 4.9, 2.7],
-	['test', 0.4, 2.15],
-	['test', 5.1, 3.35],
-	['test', 11.8, 5.0],
-	['baris', 1.0, 2.6],
-	['cumle', 0.3, 3.35],
-	['cumle', 4.0, 2.5],
+	['kanca', 0, 2.85],
+	['grup', 0.2, 5.0],
+	['grup', 7.5, 4.35],
+	['ders', 3.1, 4.2],
+	['ders', 9.3, 5.2],
+	['ders', 14.7, 3.1],
+	['ders', 18.0, 4.7],
+	['internet', 0.5, 4.95],
+	['internet', 5.7, 6.05],
+	['internet', 12.0, 2.9],
+	['internet', 15.1, 3.85],
+	['test', 0.3, 2.75],
+	['test', 5.5, 2.7],
+	['test', 9.4, 2.7],
+	['test', 12.6, 5.25],
+	['baris', 1.0, 2.9],
+	['cumle', 0.3, 3.75],
+	['cumle', 4.2, 2.7],
 ];
 
 const K = FPS / 30; // eski 30 kare/sn ofsetlerini ölçekler

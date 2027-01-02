@@ -3,11 +3,11 @@ export const FPS = 60;
 export const GECIS = 33; // sahneler arası yumuşak geçiş (kare, 0,55 sn)
 
 export const SAHNE = {
-	kanca: 3.4,
+	kanca: 3.7,
 	grup: 29.9,
-	ders: 22,
-	internet: 19.5,
-	test: 18.5,
+	ders: 23.6,
+	internet: 22.8,
+	test: 19.2,
 	baris: 14.5,
 	cumle: 9,
 	kaynakca: 8,

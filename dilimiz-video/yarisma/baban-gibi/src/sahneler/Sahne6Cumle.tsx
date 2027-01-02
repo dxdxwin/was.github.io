@@ -15,7 +15,7 @@ const SATIRLAR = [
 export const Sahne6Cumle: React.FC = () => {
 	const frame = useKare();
 	const fps = TEMEL;
-	const alt = giris(frame, sn(4.0, fps), 16);
+	const alt = giris(frame, sn(4.2, fps), 16);
 	return (
 		<AbsoluteFill style={{fontFamily: YAZI, justifyContent: 'center', alignItems: 'center'}}>
 			<Zemin bas={70} />
@@ -60,7 +60,7 @@ export const Sahne6Cumle: React.FC = () => {
 				Göndermeden önce bir kez daha oku.
 			</div>
 		<Efekt ad="../anlatim/10" zaman={0.3} ses={1} />
-			<Efekt ad="../anlatim/11" zaman={4.0} ses={1} />
+			<Efekt ad="../anlatim/11" zaman={4.2} ses={1} />
 		</AbsoluteFill>
 	);
 };
