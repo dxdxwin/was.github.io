@@ -106,7 +106,7 @@ Sahnelerin sırası şöyle: kanca → grup → ders → internet → **test →
 **Zamanlama kuralı:** Altyazıların `bas` ve `bit` değerleri ile `Video.tsx` içindeki `ANLATIM` listesi (müziğin kısıldığı aralıklar) **birlikte** güncellenmeli. Bir sesin süresi değişirse ikisine de bak, yoksa sesler üst üste biner ya da müzik yanlış yerde kısılır.
 
 **Ekranla senkron:**
-- **İnternet sahnesi:** Virgülün düştüğü an (`virgulZamani`) seslendirmeyle eşleşiyor. B'deki "virgül gelince" sözü 9,1 sn'de, C'deki "Yaşlı," durağı 15,7 sn'de.
+- **İnternet sahnesi:** Virgülün düştüğü an (`virgulZamani`) seslendirmeyle eşleşiyor. B'deki "virgül gelince" sözü 9,1 sn'de, C'de ise virgül "baktı" kelimesi bittikten sonra düşüyor (16,45 sn).
 - **Test sahnesi:** Virgül (`DUS = 9.5`), "virgül olmazsa…" anlatımı **bittikten sonra** düşer.
 
 ---
@@ -145,8 +145,7 @@ cp /tmp/cikti/*.wav public/anlatim/
 3. Uzun durakları dosyaya özel bir üst sınıra kadar kısaltıyor:
    - B: 0,3 sn
    - 3'teki "Ama o gün…" durağı ve 5'teki dramatik durak bilerek korunuyor.
-4. C'de "Yaşlı"dan sonra 0,22 sn'lik bir virgül durağı ekliyor. Ham kayıtta 1,46 sn'ye yerleşiyor.
-   - İlk denemede 1,25 sn kullanılmıştı. Durak "ş"nin ortasına düştü ve "Yaş… şlı" gibi duyuldu (ChatGPT fark etti), bu yüzden 1,46 sn'ye alındı.
+4. C'ye **hiçbir durak eklenmiyor**, kayıt kesintisiz kullanılıyor. 1,25 sn ve 1,46 sn'ye durak eklemek iki kez denendi, ikisinde de kelime bölündü ("Yaş… şlı", sonra "adama"). Kelimelerin içine durak ekleme.
 5. ffmpeg zinciri:
    - hafif gürültü azaltma (`afftdn nr=6`)
    - S ve Ş yumuşatma (`deesser`)
@@ -176,6 +175,7 @@ cp /tmp/cikti/*.wav public/anlatim/
 - **`profil_bulanik.py`:** Ekran kaydındaki yuvarlak profil fotoğraflarını bulup sadece onları bulanıklaştırıyor. Öğrencinin isteği: sansür **sadece profillere** uygulanacak.
 - **`sizinti.py`, `sizinti2.py`:** Bulanıklaştırmadan sonra net profil fotoğrafı kalan kareleri buluyor.
 - **`sesler.py`:** Kısa efekt seslerini sıfırdan üretiyor (telif yok). `public/sesler/` içindeki seslerin bir kısmı buradan geliyor. Kaynakçada efektler için "Kenney (kenney.nl), CC0" yazıyor. Yeni bir efekt eklenirse kaynağı kaynakçayla uyumlu olmalı.
+- **`cikis_sesi.py`:** 0:26'daki gruptan çıkış sesini (`public/sesler/cikis.wav`) üretiyor. Yumuşak, inen iki nota kullanıyor; eski "sistem" sesi komik bulunduğu için değiştirildi.
 - **`muzik.py`:** Eski, sıfırdan müzik üreten araç. **Artık kullanılmıyor**, videodaki müzik Kevin MacLeod'un.
 
 ---
@@ -228,7 +228,7 @@ cd .. && ffmpeg -y -i baban-gibi/out/baban_gibi.mp4 -c:v copy \
 ## 9. Açık işler
 
 1. **Öğrenci finali kulaklıkla dinlemedi.** Özellikle iki yeri dinlesin:
-   - C'deki "Yaşlı, adama baktı." durağı, yaklaşık 1:12
+   - C'deki "Yaşlı, adama baktı." (yaklaşık 1:11, artık kesintisiz)
    - Ton eşitlemesinin doğal olup olmadığı
 2. **TDK kural metinleri** (doğru adres: yazim.tdk.gov.tr/content/09-noktalama-isaretleri.html). Devralan yapay zekâ 2026 kılavuzuyla karşılaştırdı: sıralı cümleler 2. madde, hitap 11. madde ile uyuşuyor. İnternet kartının metni 10. maddeye göre "Anlam karışıklığını önlemek için virgül kullanılır." olarak değiştirildi. Kaynakçadaki adres de `yazim.tdk.gov.tr` olarak düzeltildi. Kartlardaki metinler:
    - "Sıralı cümleleri birbirinden ayırmak için virgül konur."

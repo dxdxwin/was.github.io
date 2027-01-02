@@ -49,7 +49,7 @@ export const Sahne1Grup: React.FC = () => {
 			<Efekt ad="donma" zaman={M.donma} ses={0.7} />
 			<Efekt ad="gelen" zaman={M.saskin} />
 			<Efekt ad="gelen" zaman={M.esekMi} />
-			<Efekt ad="sistem" zaman={M.ayrildi} ses={0.48} />
+			<Efekt ad="cikis" zaman={M.ayrildi} ses={0.45} />
 			<Efekt ad="giden" zaman={M.virgul} />
 		</AbsoluteFill>
 	);

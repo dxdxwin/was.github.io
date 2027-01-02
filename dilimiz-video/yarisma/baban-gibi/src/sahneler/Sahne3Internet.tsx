@@ -27,7 +27,7 @@ export const Sahne3Internet: React.FC = () => {
 			<YorumKarti
 				y={780}
 				bas={14.0}
-				virgulZamani={15.7}
+				virgulZamani={16.45}
 				kullanici="gunluk.notlar"
 				ozne="Yaşlı"
 				devam=" adama baktı."
