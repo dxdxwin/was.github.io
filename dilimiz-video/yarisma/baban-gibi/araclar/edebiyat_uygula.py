@@ -1,7 +1,7 @@
 import sys, subprocess, cv2, numpy as np
 sys.argv=['x', sys.argv[1], sys.argv[2], sys.argv[3]]
 REF, GIR, CIK = sys.argv[1], sys.argv[2], sys.argv[3]
-exec(open('/tmp/claude-0/s/100861848224/scratchpad/araclar/edebiyat.py').read().replace('sys.argv[1]','REF'))
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'edebiyat.py')).read().replace('sys.argv[1]','REF'))
 BAR=1791
 T=ref[1505:1592,330:700]
 cap=cv2.VideoCapture(GIR)

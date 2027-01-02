@@ -1,7 +1,7 @@
 # "Karnemi aldım. Türkçe 5! 🎉" balonunu "Karnemi aldım. Edebiyat 90! 🎉" yapan yama
 import cv2, numpy as np, sys
 from PIL import ImageFont, Image, ImageDraw
-F='/home/user/was.github.io/dilimiz-video/yarisma/baban-gibi/public/fonts/Inter-600.ttf'
+F=__import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'public', 'fonts', 'Inter-600.ttf')
 ref=cv2.imread(sys.argv[1])  # referans kare (BGR)
 X0,X1,Y0,Y1=318,1050,1498,1650     # balon (kuyruk dahil) kutusu
 YM=1593                            # metin satırı / saat satırı sınırı
